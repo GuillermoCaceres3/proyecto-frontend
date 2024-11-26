@@ -5,7 +5,7 @@
     --bs-secondary-rgb: 255, 126, 82;
     --bs-light: #ffb286;
     --bs-light-rgb: 255, 178, 134;
-    --bs-dark: #b36639;
+    --bs-dark:#b36639; 
     --bs-dark-rgb: 179, 102, 57;
     --bs-text-color: rgb(102, 58, 33);
 }
@@ -110,10 +110,16 @@
 
 /* Login con Google */
 .social-login {
+    background: #ffe5dc;
+    border-radius: 8px;
+    box-shadow: rgba(17, 17, 241, 0.1) 0px 0px 17px;
+    padding: 1px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 2rem;
+    margin-top: 2rem!important;
+    max-width: max-content;
+    margin: auto;
 }
 
 .google-icon {
@@ -122,12 +128,12 @@
 }
 
 .btn-google {
-    background: var(--bs-secondary);
+    background: #ffe5dc;
     border: none;
     border-radius: 10px;
     padding: 10px 20px;
     font-size: 16px;
-    color: white;
+    color: var(--bs-text-color);
 }
 
 .register-prompt {

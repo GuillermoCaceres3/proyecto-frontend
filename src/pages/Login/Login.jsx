@@ -1,41 +1,57 @@
 import React, { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Login.css";
-
-// Función para validar un correo electrónico
-const validateEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-};
-
-// Función para validar una contraseña
-const validatePassword = (password) => {
-    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
-    return passwordRegex.test(password);
-};
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState({});
+    const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
 
     const validateForm = () => {
         const newErrors = {};
-        if (!validateEmail(email)) {
-            newErrors.email = "Por favor, ingresa un correo válido.";
+        if (!email) {
+            newErrors.email = "El correo es requerido.";
         }
-        if (!validatePassword(password)) {
-            newErrors.password = "La contraseña debe tener al menos 8 caracteres, incluyendo letras y números.";
+        if (!password) {
+            newErrors.password = "La contraseña es requerida.";
         }
         setErrors(newErrors);
-        return Object.keys(newErrors).length === 0; // Retorna true si no hay errores
+        return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmitForm = (event) => {
+    const handleSubmitForm = async (event) => {
         event.preventDefault();
         if (validateForm()) {
-            console.log("Formulario válido:", { email, password });
+            setLoading(true);
+            try {
+                const response = await fetch("http://localhost:3000/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ email, password }), // Enviar email y password
+                });
+
+                if (!response.ok) {
+                    const { message } = await response.json();
+                    setErrors({ api: message || "Error de autenticación." });
+                } else {
+                    const data = await response.json();
+                    console.log("Inicio de sesión exitoso:", data);
+
+                    localStorage.setItem("token", data.token);
+
+                    navigate("/logged-home.html");
+                }
+            } catch (error) {
+                console.error("Error al comunicarse con la API:", error);
+                setErrors({ api: "Error del servidor. Intenta más tarde." });
+            } finally {
+                setLoading(false);
+            }
         }
     };
 
@@ -59,35 +75,33 @@ const Login = () => {
                         <div className="form-group">
                             <label htmlFor="email">Correo electrónico</label>
                             <input
-                                className="form-control"
+                                className={`form-control ${errors.email ? "is-invalid" : ""}`}
                                 type="email"
                                 id="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
-                            {errors.email && (
-                                <small className="error-message">{errors.email}</small>
-                            )}
+                            {errors.email && <div className="invalid-feedback">{errors.email}</div>}
                         </div>
                         <div className="form-group">
                             <label htmlFor="password">Contraseña</label>
                             <input
-                                className="form-control"
+                                className={`form-control ${errors.password ? "is-invalid" : ""}`}
                                 type="password"
                                 id="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
-                            {errors.password && (
-                                <small className="error-message">{errors.password}</small>
-                            )}
+                            {errors.password && <div className="invalid-feedback">{errors.password}</div>}
                         </div>
+                        {errors.api && <div className="alert alert-danger">{errors.api}</div>}
                         <div className="form-actions">
                             <button
                                 className="btn btn-theme"
                                 type="submit"
+                                disabled={loading}
                             >
-                                Iniciar sesión
+                                {loading ? "Iniciando sesión..." : "Iniciar sesión"}
                             </button>
                             <a href="#l" className="forgot-link">
                                 ¿Has olvidado tu contraseña?
@@ -99,14 +113,14 @@ const Login = () => {
                                 alt="Google"
                                 className="google-icon"
                             />
-                            <button className="btn btn-google">
+                            <button className="btn-google" type="button">
                                 Iniciar sesión con Google
                             </button>
                         </div>
                     </form>
                     <p className="register-prompt">
                         ¿No tienes una cuenta?{" "}
-                        <a href="register.html" className="register-link">
+                        <a href="/register" className="register-link">
                             Registrarse
                         </a>
                     </p>
