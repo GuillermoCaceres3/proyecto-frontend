@@ -1,0 +1,74 @@
+.main-div {
+  height: 100vh; 
+  width: 100vw; 
+  background-image: url("../../assets/ForoImages/foroimage.jpeg"); 
+  background-position: top left; 
+  background-size: cover; 
+  background-repeat: no-repeat; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  margin-left: 0; 
+  padding: 0;
+}
+
+.content-div {
+  max-width: 350px;
+}
+
+.main-heading {
+  font-family: 'Arbutus Slab';
+  color: #480402;
+  font-size: 3rem;
+}
+
+.main-paragraph {
+  color: #480402;
+  width: 400px;
+  font-size: 20px;
+}
+
+.inner-span {
+  color: rgb(102, 58, 33);
+}
+
+#root {
+  padding: 0;
+  margin: 0;
+}
+
+.foro-container {
+  padding: 5rem 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  background-image: url("../../assets/ForoImages/foroback.jpeg");
+  position: relative;
+  background-size: contain;
+}
+
+.btn-floating {
+  position: fixed; 
+  bottom: 20px; 
+  right: 20px; 
+  z-index: 1050; 
+  border-radius: 50%; 
+  width: 60px; 
+  height: 60px; 
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem; 
+  color: white; 
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); 
+  border: none; 
+  cursor: pointer; 
+  transition: transform 0.2s ease, background-color 0.2s ease; 
+}
+
+.btn-floating:hover {
+  transform: scale(1.1); 
+  background-color: #e64a19; 
+}

@@ -1,0 +1,27 @@
+import axios from "axios";
+
+const API_URL = "http://localhost:3000/api/posts";
+
+export const fetchAllPosts = async () => {
+  try {
+    const response = await axios.get(API_URL);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener los posts:", error.response?.data || error.message);
+    throw error;
+  }
+};
+
+export const createPost = async (title, content, author) => {
+  try {
+    const response = await axios.post(API_URL, {
+      title,
+      content,
+      author,
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al crear el post:", error.response?.data || error.message);
+    throw error;
+  }
+};
