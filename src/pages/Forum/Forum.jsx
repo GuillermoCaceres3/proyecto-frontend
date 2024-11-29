@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import PostList from "../../components/PostList/PostList.jsx";
 import NewPost from "../../components/NewPostForm/NewPost.jsx";
 import "./Forum.css"
+import Header from "../../components/Header/Header.jsx"
 
 function Foro() {
   const [posts, setPosts] = useState([]);
@@ -12,6 +13,7 @@ function Foro() {
 
   return (
     <>
+    <Header />
       <div>
         <section>
           <div className="main-div">

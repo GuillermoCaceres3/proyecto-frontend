@@ -12,13 +12,31 @@ export const fetchAllPosts = async () => {
   }
 };
 
+
 export const createPost = async (title, content, author) => {
   try {
-    const response = await axios.post(API_URL, {
-      title,
-      content,
-      author,
-    });
+    // Obtener el token del localStorage
+    const token = localStorage.getItem("token");
+
+    // Si no hay token, lanzamos un error
+    if (!token) {
+      throw new Error("Token no encontrado. Por favor, inicia sesión.");
+    }
+
+    // Realizar la solicitud POST con el token en el encabezado
+    const response = await axios.post(
+      API_URL,
+      {
+        title,
+        content,
+        author,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`, 
+        },
+      }
+    );
     return response.data;
   } catch (error) {
     console.error("Error al crear el post:", error.response?.data || error.message);

@@ -46,7 +46,9 @@
   gap: 2.5rem;
   background-image: url("../../assets/ForoImages/foroback.jpeg");
   position: relative;
-  background-size: contain;
+  background-size: cover;
+  width: 100vw;
+  overflow: hidden;
 }
 
 .btn-floating {
