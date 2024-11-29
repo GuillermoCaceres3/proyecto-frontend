@@ -12,7 +12,7 @@ const Register = () => {
     const navigate = useNavigate();
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
 
     const validateForm = () => {
         const newErrors = {};
@@ -27,7 +27,7 @@ const Register = () => {
         if (!password) {
             newErrors.password = "La contraseña es requerida.";
         } else if (!passwordRegex.test(password)) {
-            newErrors.password ="La contraseña debe tener al menos 8 caracteres, incluyendo una mayúscula, una minúscula, un número y un carácter especial.";
+            newErrors.password ="La contraseña debe tener al menos 6 caracteres, incluyendo una mayúscula, una minúscula, un número y un carácter especial.";
         }
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0; 

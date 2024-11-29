@@ -1,0 +1,51 @@
+.gallery-centered-grid {
+    background: #ffffff;
+}
+
+.container {
+    max-width: 100%;
+}
+
+.row {
+    margin-bottom: 1.5rem;
+}
+
+.card-body {
+    width: 100%;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+}
+
+.search-form i {
+    color: var(--swiper-theme-color) !important;
+}
+
+.search-form .form-control {
+    border-radius: 10px;
+}
+
+.search-form .btn-success {
+    background: var(--bs-secondary);
+    color: var(--bs-body-bg);
+}
+
+input[type="search"] {
+    background: #fff7f2;
+}
+
+.title {
+    color: var(--swiper-theme-color);
+    font-family: 'Arbutus Slab', serif;
+}
+
+.description {
+    color: var(--bs-primary-text-emphasis);
+}
+
+.btn {
+    border-radius: 10px;
+    border-width: 1px;
+}

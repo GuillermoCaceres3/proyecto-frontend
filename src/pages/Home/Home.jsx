@@ -1,21 +1,18 @@
-import React from "react";
+import React from 'react';
 
-const Home = () => {
-  return (
-    <div style={styles.container}>
-      <h1>Welcome to the Recipe App!</h1>
-      <p>Discover delicious recipes and organize your favorite dishes.</p>
-    </div>
-  );
-};
+import Header from '../../components/Header/Header'
+import SimpleSlider from '../../components/SimpleSlider/SimpleSlider';
+import GalleryCenteredGrid from '../../components/GalleryCenteredGrid/GalleryCenteredGrid';
+import Footer from '../../components/Footer/Footer'
 
-// Opcional: Estilos inline (puedes usar CSS en lugar de esto)
-const styles = {
-  container: {
-    textAlign: "center",
-    padding: "20px",
-    fontFamily: "'Arial', sans-serif",
-  },
-};
+const Home = () => (
+  <div>
+    <Header />
+    <div style={{ height: "8rem" }}></div>
+    <SimpleSlider />
+    <GalleryCenteredGrid />
+    <Footer />
+  </div>
+);
 
 export default Home;
