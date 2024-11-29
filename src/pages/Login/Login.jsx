@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Login.css";
+import { validateLoginForm } from "../../validators/loginValidator";
+import { loginUser } from "../../services/loginService";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -10,50 +12,29 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const validateForm = () => {
-        const newErrors = {};
-        if (!email) {
-            newErrors.email = "El correo es requerido.";
-        }
-        if (!password) {
-            newErrors.password = "La contraseña es requerida.";
-        }
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
 
     const handleSubmitForm = async (event) => {
         event.preventDefault();
-        if (validateForm()) {
-            setLoading(true);
-            try {
-                const response = await fetch("http://localhost:3000/api/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ email, password }), // Enviar email y password
-                });
-
-                if (!response.ok) {
-                    const { message } = await response.json();
-                    setErrors({ api: message || "Error de autenticación." });
-                } else {
-                    const data = await response.json();
-                    console.log("Inicio de sesión exitoso:", data);
-
-                    localStorage.setItem("token", data.token);
-
-                    navigate("/logged-home.html");
-                }
-            } catch (error) {
-                console.error("Error al comunicarse con la API:", error);
-                setErrors({ api: "Error del servidor. Intenta más tarde." });
-            } finally {
-                setLoading(false);
+    
+        if (validateLoginForm) {
+          setLoading(true);
+          try {
+            const token = await loginUser(email, password);
+    
+            if (token) {
+              navigate("/foro");
             }
+          } catch (error) {
+            if (error.response) {
+              setErrors({ api: error.response.data.message || "Error de autenticación." });
+            } else {
+              setErrors({ api: "Error del servidor. Intenta más tarde." });
+            }
+          } finally {
+            setLoading(false);
+          }
         }
-    };
+      };
 
     return (
         <div className="row" id="main">
