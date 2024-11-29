@@ -4,6 +4,8 @@ import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Register.css";
 import { validateRegisterForm } from "../../validators/registerValidator";
 import { registerUser } from "../../services/registerService";
+import { GoogleLogin } from '@react-oauth/google';
+import axios from "axios";
 
 const Register = () => {
     const [username, setUsername] = useState("");
@@ -30,6 +32,20 @@ const Register = () => {
             } finally {
                 setLoading(false);  
             }
+        }
+    };
+
+    const handleGoogleSuccess = async (response) => {
+        try {
+            const { data } = await axios.post('http://localhost:3000/api/users/auth/register-google', {
+                googleToken: response.credential,  
+            });
+    
+            console.log("Registro exitoso con Google:", data);
+            navigate("/login");  
+        } catch (error) {
+            setErrors({ api: error.response ? error.response.data.message : error.message });
+            console.log("Error en registro con Google:", error);
         }
     };
 
@@ -105,9 +121,11 @@ const Register = () => {
                                 alt="Google"
                                 className="google-icon"
                             />
-                            <button className="btn-google" type="button">
-                                Registrarse con Google
-                            </button>
+                            <GoogleLogin
+                                onSuccess={handleGoogleSuccess}
+                                onError={(error) => console.log("Error en Google Login:", error)}
+                                useOneTap  
+                            />
                         </div>
                     </form>
                     <p className="login-prompt">

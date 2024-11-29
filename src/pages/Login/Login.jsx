@@ -4,6 +4,9 @@ import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Login.css";
 import { validateLoginForm } from "../../validators/loginValidator";
 import { loginUser } from "../../services/loginService";
+import { GoogleLogin } from '@react-oauth/google';
+import axios from "axios";
+
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -22,7 +25,7 @@ const Login = () => {
             const token = await loginUser(email, password);
     
             if (token) {
-              navigate("/foro");
+              navigate("/forum");
             }
           } catch (error) {
             if (error.response) {
@@ -35,6 +38,32 @@ const Login = () => {
           }
         }
       };
+
+      const handleGoogleSuccess = async (response) => {
+        try {
+          const googleToken = response.credential;
+      
+          const { data } = await axios.post('http://localhost:3000/api/users/auth/google', {
+            token: googleToken,
+          });
+          
+          localStorage.setItem('token', data.token);
+          navigate("/forum");
+      
+        } catch (error) {
+          console.error("Error en login con Google:", error);
+      
+          if (error.response) {
+            console.error("Detalles del error del backend:", error.response.data);
+            setErrors({ api: error.response.data.message || "Error de autenticación." });
+          } else {
+            setErrors({ api: "Error del servidor. Intenta más tarde." });
+          }
+        }
+      };
+      
+      
+      
 
     return (
         <div className="row" id="main">
@@ -89,14 +118,11 @@ const Login = () => {
                             </a>
                         </div>
                         <div className="social-login">
-                            <img
-                                src="/src/assets/img/icons8-logo-de-google.svg"
-                                alt="Google"
-                                className="google-icon"
+                            <GoogleLogin
+                                onSuccess={handleGoogleSuccess}
+                                onError={(error) => console.log("Error en Google Login:", error)}
+                                useOneTap
                             />
-                            <button className="btn-google" type="button">
-                                Iniciar sesión con Google
-                            </button>
                         </div>
                     </form>
                     <p className="register-prompt">
@@ -112,6 +138,6 @@ const Login = () => {
             </div>
         </div>
     );
-};
+}
 
 export default Login;
