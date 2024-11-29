@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Register.css";
+import { validateRegisterForm } from "../../validators/registerValidator";
+import { registerUser } from "../../services/registerService";
+import { GoogleLogin } from '@react-oauth/google';
+import axios from "axios";
 
 const Register = () => {
     const [username, setUsername] = useState("");
@@ -11,56 +15,37 @@ const Register = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
-
-    const validateForm = () => {
-        const newErrors = {};
-        if (!username) {
-            newErrors.username = "El nombre de usuario es requerido.";
-        }
-        if (!email) {
-            newErrors.email = "El correo es requerido.";
-        } else if (!emailRegex.test(email)) {
-            newErrors.email = "El formato del correo no es válido.";
-        }
-        if (!password) {
-            newErrors.password = "La contraseña es requerida.";
-        } else if (!passwordRegex.test(password)) {
-            newErrors.password ="La contraseña debe tener al menos 6 caracteres, incluyendo una mayúscula, una minúscula, un número y un carácter especial.";
-        }
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0; 
-    };
-
     const handleSubmitForm = async (event) => {
         event.preventDefault();
-        if (validateForm()) {
-            setLoading(true);
+
+        if (validateRegisterForm) {
+            setLoading(true);  
+
             try {
-                const response = await fetch("http://localhost:3000/api/users/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ username, email, password }),
-                });
+                const data = await registerUser(username, email, password);
+                console.log("Registro exitoso:", data);
+                navigate("/login"); 
 
-                if (!response.ok) {
-                    const { message } = await response.json();
-                    setErrors({ api: message || "Error al registrarse." });
-                } else {
-                    const data = await response.json();
-                    console.log("Registro exitoso:", data);
-
-                    navigate("/login");
-                }
             } catch (error) {
-                console.error("Error al comunicarse con la API:", error);
-                setErrors({ api: "Error del servidor. Intenta más tarde." });
+                setErrors({ api: error.message });
+                console.log(error);  
             } finally {
-                setLoading(false);
+                setLoading(false);  
             }
+        }
+    };
+
+    const handleGoogleSuccess = async (response) => {
+        try {
+            const { data } = await axios.post('http://localhost:3000/api/users/auth/register-google', {
+                googleToken: response.credential,  
+            });
+    
+            console.log("Registro exitoso con Google:", data);
+            navigate("/login");  
+        } catch (error) {
+            setErrors({ api: error.response ? error.response.data.message : error.message });
+            console.log("Error en registro con Google:", error);
         }
     };
 
@@ -136,9 +121,11 @@ const Register = () => {
                                 alt="Google"
                                 className="google-icon"
                             />
-                            <button className="btn-google" type="button">
-                                Registrarse con Google
-                            </button>
+                            <GoogleLogin
+                                onSuccess={handleGoogleSuccess}
+                                onError={(error) => console.log("Error en Google Login:", error)}
+                                useOneTap  
+                            />
                         </div>
                     </form>
                     <p className="login-prompt">
