@@ -1,0 +1,25 @@
+.recipe-card {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.recipe-image {
+    width: 100%;
+    display: block;
+}
+
+.recipe-content {
+    position: absolute;
+    bottom: 10%;
+    left: 5%;
+    color: var(--swiper-theme-color);
+}
+
+.recipe-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.recipe-button {
+    background: #ffd69b !important;
+}

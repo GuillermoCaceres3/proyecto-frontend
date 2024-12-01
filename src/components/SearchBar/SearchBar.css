@@ -37,7 +37,7 @@ input[type="search"] {
 }
 
 .title {
-    color: var(--swiper-theme-color);
+    color: #480402!important;
     font-family: 'Arbutus Slab', serif;
 }
 

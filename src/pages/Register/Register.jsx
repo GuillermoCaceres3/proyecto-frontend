@@ -54,11 +54,13 @@ const Register = () => {
             <div className="col-lg-6 register">
                 <div className="register-content p-5">
                     <div className="register-header">
+                        <a href="/">
                         <img
                             src="/src/assets/img/sazonbox.svg"
                             alt="SazónBox"
                             className="register-logo"
                         />
+                        </a>
                         <h3 className="register-title">Registrarse</h3>
                     </div>
                     <h6 className="welcome-text">¡Únete a nuestra comunidad de amantes de la cocina!</h6>

@@ -1,16 +1,26 @@
 import React from 'react';
 
 import Header from '../../components/Header/Header'
-import SimpleSlider from '../../components/SimpleSlider/SimpleSlider';
-import GalleryCenteredGrid from '../../components/GalleryCenteredGrid/GalleryCenteredGrid';
-import Footer from '../../components/Footer/Footer'
+import ControlledCarousel from '../../components/Carousel/ControlledCarousel';
+import GalleryCenteredGrid from '../../components/SearchBar/SearchBar';
+import HeroSection from '../../components/HeroSection/HeroSection';
+import RecipesGrid from '../../components/RecipesGrid/RecipesGrid';
+import KitsComponent from '../../components/KitsComponent/KitsComponent';
+import PricingSection from '../../components/PricingSection/PricingSection';
+import CommunityOpinions from '../../components/CommunityOpinions/CommunityOpinions';
+import Footer from '../../components/Footer/Footer';
 
 const Home = () => (
   <div>
     <Header />
-    <div style={{ height: "8rem" }}></div>
-    <SimpleSlider />
+    <div style={{ height: "70px" }}></div>
+    <ControlledCarousel />
     <GalleryCenteredGrid />
+    <HeroSection />
+    <RecipesGrid />
+    <KitsComponent />
+    <PricingSection />
+    <CommunityOpinions />
     <Footer />
   </div>
 );

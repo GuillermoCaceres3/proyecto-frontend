@@ -1,0 +1,4 @@
+.divider {
+    border-width: 5px;
+    border-color: var(--bs-secondary);
+}

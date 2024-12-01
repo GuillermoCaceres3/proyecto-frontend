@@ -1,11 +1,7 @@
-/* Contenedor principal */
-
 .holiday-main-container {
   max-width: 1200px;
   margin: auto;
 }
-
-/* Estilos del header */
 
 .holiday-header {
   background: linear-gradient(90deg, rgba(200,0,0,1) 0%, rgba(121,9,21,1) 50%, rgba(200,0,0,1) 100%);
@@ -26,8 +22,6 @@
   font-size: 1.1rem;
   padding: 0.7rem 1.5rem;
 }
-
-/* Estilos de las tarjetas de recetas */
 
 .holiday-card {
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;

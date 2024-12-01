@@ -61,20 +61,19 @@ const Login = () => {
           }
         }
       };
-      
-      
-      
 
     return (
         <div className="row" id="main">
             <div className="col-lg-6 login">
                 <div className="login-content p-5">
                     <div className="login-header">
+                    <a href="/">
                         <img
                             src="/src/assets/img/sazonbox.svg"
                             alt="SazónBox"
-                            className="login-logo"
+                            className="register-logo"
                         />
+                    </a>  
                         <h3 className="login-title">Iniciar sesión</h3>
                     </div>
                     <h6 className="welcome-text">¡Bienvenido de nuevo!</h6>
