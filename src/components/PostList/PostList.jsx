@@ -13,7 +13,7 @@ const PostList = () => {
         const postsData = await fetchAllPosts();
         setPosts(postsData);
       } catch (error) {
-        console.error("Error al cargar los posts");
+        console.error("Error al cargar los posts:", error);
       }
     };
 
@@ -24,30 +24,38 @@ const PostList = () => {
     setSelectedPost(post); 
   };
 
+  const handlePostCreated = (newPost) => {
+    setPosts((prevPosts) => [newPost, ...prevPosts]); 
+  };
+
+  
+
   return (
-    <div className="post-list">
-      {posts.map((post) => (
-        <div key={post.id} className="card my-3">
-          <div className="card-body commen-card">
-            <img
-              src={post.author.photo}
-              className="user-avatar"
-            />
-            <h4 className="card-title">{post.title}</h4>
-            <h6 className="text-muted card-subtitle mb-2">{post.author.username}</h6>
-            <p className="card-text">{post.content}</p>
-            <a
-              className="card-link responder-link"
-              href="#"
-              data-bs-toggle="modal"
-              data-bs-target="#responseModal"
-              onClick={() => handleResponseClick(post)} 
-            >
-              Responder
-            </a>
-          </div>
-        </div>
-      ))}
+  <div className="post-list">
+  
+  {posts.filter(post => post.author).map((post) => (
+    <div key={post._id} className="card my-3">
+      <div className="card-body commen-card">
+        <img
+          src={post.author.photo}
+          className="user-avatar"
+        />
+        <h6 className="text-muted card-subtitle mb-2">{post.author.username}</h6>
+        <h4 className="card-title">{post.title}</h4>
+        <p className="card-text">{post.content}</p>
+        <a
+          className="card-link responder-link"
+          href="#"
+          data-bs-toggle="modal"
+          data-bs-target="#responseModal"
+          onClick={() => handleResponseClick(post)}
+        >
+          Responder
+        </a>
+      </div>
+    </div>
+  ))}
+ 
 
       <div
         id="responseModal"

@@ -1,0 +1,31 @@
+.card-structure {
+    /* Agrega tus estilos para la tarjeta aquí */
+}
+
+.card-img-top {
+    height: 200px;
+}
+
+.card-body {
+    background: var(--bs-light-bg-subtle);
+}
+
+.text-primary {
+    color: var(--swiper-theme-color);
+}
+
+.card-title {
+    font-size: 1.5rem;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.cart-btn,
+.kit-btn {
+    font-family: 'Arbutus Slab', serif;
+    margin-right: 1rem;
+}

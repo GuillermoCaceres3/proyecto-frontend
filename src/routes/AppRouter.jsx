@@ -4,17 +4,24 @@ import Home from "../pages/Home/Home";
 import Register from "../pages/Register/Register";
 import UserProfile from "../pages/User/UserProfile";
 import CartShop from "../pages/CartShop/CartShop";
+import Holiday from "../pages/Holiday/Holiday";
+import Foro from "../pages/Forum/Forum";
+import { GoogleOAuthProvider } from "@react-oauth/google"; 
 
 export default function AppRouter() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/profile" element={<UserProfile />} />
-        <Route path="/shop" element={<CartShop />}/>
-      </Routes>
-    </Router>
+    <GoogleOAuthProvider clientId="456436810257-6t3nlnbqi1n1br8bcdpenknk0n9b9ubh.apps.googleusercontent.com">
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/holiday" element={<Holiday />} />
+          <Route path="/profile" element={<UserProfile />} />
+          <Route path="/shop" element={<CartShop />}/>
+          <Route path="/forum" element={<Foro />} />
+        </Routes>
+      </Router>
+    </GoogleOAuthProvider>
   );
 }

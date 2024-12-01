@@ -1,0 +1,86 @@
+.custom-navbar {
+    height: 70px;
+  }
+  
+  .sazon-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 135px;
+    margin-left: 15px;
+  }
+  
+  .sazón-title {
+    letter-spacing: normal;
+    margin-left: 10px;
+    color: #480402;
+  }
+  
+  .recetas-link,
+  .popular-link,
+  .kits-link,
+  .cultura-link,
+  .dietas-link,
+  .foro-link {
+    color: var(--bs-dark-text-emphasis);
+  }
+  
+  .add-recipe-btn {
+    border-radius: 15px;
+    color: var(--bs-body-bg);
+    background: var(--bs-secondary);
+    width: 160px;
+    height: 45px;
+    padding: 15px;
+    border-color: C;
+    text-align: center;
+    margin-top: 12px;
+    margin-left: 15px;
+  }
+  
+  .user-btn-container {
+    margin-top: 12px;
+  }
+  
+  .user-icon,
+  .star-icon {
+    background: var(--bs-secondary);
+  }
+
+
+.add-recipe-btn {
+    border-radius: 15px;
+    color: var(--bs-body-bg);
+    background: var(--bs-secondary);
+    width: 150px; 
+    height: 40px;
+    padding: 10px 20px; 
+    text-align: center;
+    margin-left: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    font-size: 14px;
+  }
+  
+  .add-recipe-btn:hover {
+    background: var(--bs-secondary-dark); 
+  }
+  
+  .navbar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+  }
+  
+  .user-profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bs-secondary);
+    margin-top: 10px;
+  }
+  
+  

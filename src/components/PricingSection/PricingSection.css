@@ -1,0 +1,37 @@
+.price-plan-area {
+    background: rgb(255, 255, 255);
+    padding: 2rem;
+}
+
+.section-heading {
+    animation-delay: 0.2s;
+    animation-name: fadeInUp;
+}
+
+.section-title {
+    font-family: 'Arbutus Slab', serif;
+    color: var(--bs-dark-text-emphasis);
+}
+
+.section-description {
+    color: rgb(57, 27, 9);
+}
+
+.single-price-plan {
+    height: 500px;
+    animation-delay: 0.2s;
+    animation-name: fadeInUp;
+}
+
+.single-price-plan.active .title span {
+    background: #f98972;
+    color: #fff;
+}
+
+.price {
+    color: var(--bs-primary-text-emphasis);
+}
+
+.features p {
+    color: #6d3321;
+}

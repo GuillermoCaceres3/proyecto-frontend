@@ -1,21 +1,32 @@
-import React from "react";
+import React from 'react';
 
-const Home = () => {
-  return (
-    <div style={styles.container}>
-      <h1>Welcome to the Recipe App!</h1>
-      <p>Discover delicious recipes and organize your favorite dishes.</p>
+import Header from '../../components/Header/Header'
+import ControlledCarousel from '../../components/Carousel/ControlledCarousel';
+import GalleryCenteredGrid from '../../components/SearchBar/SearchBar';
+import HeroSection from '../../components/HeroSection/HeroSection';
+import RecipesGrid from '../../components/RecipesGrid/RecipesGrid';
+import KitsComponent from '../../components/KitsComponent/KitsComponent';
+import PricingSection from '../../components/PricingSection/PricingSection';
+import CommunityOpinions from '../../components/CommunityOpinions/CommunityOpinions';
+import Footer from '../../components/Footer/Footer';
+
+import './Home.css';
+
+const Home = () => (
+  <div>
+    <Header />
+    <div style={{ height: "70px" }}></div>
+    <ControlledCarousel />
+    <GalleryCenteredGrid />
+    <div className='home-recepies-div'>
+      <HeroSection />
+      <RecipesGrid />
     </div>
-  );
-};
-
-// Opcional: Estilos inline (puedes usar CSS en lugar de esto)
-const styles = {
-  container: {
-    textAlign: "center",
-    padding: "20px",
-    fontFamily: "'Arial', sans-serif",
-  },
-};
+    <KitsComponent />
+    <PricingSection />
+    <CommunityOpinions />
+    <Footer />
+  </div>
+);
 
 export default Home;

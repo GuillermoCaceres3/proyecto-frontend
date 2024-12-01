@@ -1,0 +1,16 @@
+.community-opinions h2 {
+    color: var(--swiper-theme-color);
+    font-family: 'Arbutus Slab', serif;
+    font-size: 3rem !important;
+}
+
+.community-opinions p {
+    color: rgb(102, 58, 33);
+    font-size: 20px;
+}
+
+.image {
+    min-height: 300px;
+    border-radius: 10px;
+    width: 100%;
+}

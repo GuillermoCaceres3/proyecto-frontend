@@ -2,6 +2,11 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../assets/bootstrap/css/bootstrap.min.css";
 import "./Login.css";
+import { validateLoginForm } from "../../validators/loginValidator";
+import { loginUser } from "../../services/loginService";
+import { GoogleLogin } from '@react-oauth/google';
+import axios from "axios";
+
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -10,61 +15,65 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const validateForm = () => {
-        const newErrors = {};
-        if (!email) {
-            newErrors.email = "El correo es requerido.";
-        }
-        if (!password) {
-            newErrors.password = "La contraseña es requerida.";
-        }
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
 
     const handleSubmitForm = async (event) => {
         event.preventDefault();
-        if (validateForm()) {
-            setLoading(true);
-            try {
-                const response = await fetch("http://localhost:3000/api/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ email, password }), // Enviar email y password
-                });
-
-                if (!response.ok) {
-                    const { message } = await response.json();
-                    setErrors({ api: message || "Error de autenticación." });
-                } else {
-                    const data = await response.json();
-                    console.log("Inicio de sesión exitoso:", data);
-
-                    localStorage.setItem("token", data.token);
-
-                    navigate("/logged-home.html");
-                }
-            } catch (error) {
-                console.error("Error al comunicarse con la API:", error);
-                setErrors({ api: "Error del servidor. Intenta más tarde." });
-            } finally {
-                setLoading(false);
+    
+        if (validateLoginForm) {
+          setLoading(true);
+          try {
+            const token = await loginUser(email, password);
+    
+            if (token) {
+              navigate("/forum");
             }
+          } catch (error) {
+            if (error.response) {
+              setErrors({ api: error.response.data.message || "Error de autenticación." });
+            } else {
+              setErrors({ api: "Error del servidor. Intenta más tarde." });
+            }
+          } finally {
+            setLoading(false);
+          }
         }
-    };
+      };
+
+      const handleGoogleSuccess = async (response) => {
+        try {
+          const googleToken = response.credential;
+      
+          const { data } = await axios.post('http://localhost:3000/api/users/auth/google', {
+            token: googleToken,
+          });
+          
+          localStorage.setItem('token', data.token);
+          navigate("/forum");
+      
+        } catch (error) {
+          console.error("Error en login con Google:", error);
+      
+          if (error.response) {
+            console.error("Detalles del error del backend:", error.response.data);
+            setErrors({ api: error.response.data.message || "Error de autenticación." });
+          } else {
+            setErrors({ api: "Error del servidor. Intenta más tarde." });
+          }
+        }
+      };
 
     return (
         <div className="row" id="main">
             <div className="col-lg-6 login">
                 <div className="login-content p-5">
                     <div className="login-header">
+                    <a href="/">
                         <img
                             src="/src/assets/img/sazonbox.svg"
                             alt="SazónBox"
-                            className="login-logo"
+                            className="register-logo"
                         />
+                    </a>  
                         <h3 className="login-title">Iniciar sesión</h3>
                     </div>
                     <h6 className="welcome-text">¡Bienvenido de nuevo!</h6>
@@ -108,14 +117,11 @@ const Login = () => {
                             </a>
                         </div>
                         <div className="social-login">
-                            <img
-                                src="/src/assets/img/icons8-logo-de-google.svg"
-                                alt="Google"
-                                className="google-icon"
+                            <GoogleLogin
+                                onSuccess={handleGoogleSuccess}
+                                onError={(error) => console.log("Error en Google Login:", error)}
+                                useOneTap
                             />
-                            <button className="btn-google" type="button">
-                                Iniciar sesión con Google
-                            </button>
                         </div>
                     </form>
                     <p className="register-prompt">
@@ -131,6 +137,6 @@ const Login = () => {
             </div>
         </div>
     );
-};
+}
 
 export default Login;
