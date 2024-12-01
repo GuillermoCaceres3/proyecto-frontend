@@ -1,0 +1,126 @@
+body {
+    background-color: rgb(255, 250, 245);
+}
+.cart-container {
+    margin-top: 70px;
+    padding: 30px;
+    height: auto;
+    font-family: "Raleway", sans-serif;
+}
+
+.cart-title {
+    text-align: center;
+    font-family: "Arbutus Slab", serif;
+    font-size: 2.5rem;
+    margin: 3rem 0rem;
+    color: #57120f;
+    text-transform: uppercase;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-name {
+    font-family: "Arbutus Slab", serif;
+    font-size: 1.5rem;
+    color: #480402;
+}
+
+.item-description {
+    color: #664736;
+    margin: 10px 0;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-price {
+    font-size: 1.2rem;
+    color: var(--bs-danger-text-emphasis);
+}
+
+.item-quantity {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #97461e;
+    color: #97461e;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.remove-button {
+    background-color: var(--bs-danger-text-emphasis);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.remove-button:hover {
+    background-color: #97461e;
+}
+
+.cart-summary {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    border-top: 1px solid var(--bs-secondary);
+}
+.title-re{
+        font-family: "Arbutus Slab", serif;
+        font-size: 2rem;
+        color: #97461e;
+        margin: 20px;
+
+}
+ .total{
+    font-size: 1.5rem;
+    color: #480402;
+    font-family: 'Helvetica', sans-serif;
+ }
+
+.checkout-button {
+    margin-top: 10px;
+    background-color: var(--bs-secondary);
+    color: #391b09;
+    font-family: "Helvetica", serif;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-button:hover {
+        background-color: #ffd69b;
+}
