@@ -13,7 +13,7 @@ const PostList = () => {
         const postsData = await fetchAllPosts();
         setPosts(postsData);
       } catch (error) {
-        console.error("Error al cargar los posts");
+        console.error("Error al cargar los posts:", error);
       }
     };
 
@@ -24,10 +24,15 @@ const PostList = () => {
     setSelectedPost(post); 
   };
 
+  const handlePostCreated = (newPost) => {
+    setPosts((prevPosts) => [newPost, ...prevPosts]); 
+  };
+
   
 
   return (
   <div className="post-list">
+  
   {posts.filter(post => post.author).map((post) => (
     <div key={post._id} className="card my-3">
       <div className="card-body commen-card">

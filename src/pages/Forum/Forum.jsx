@@ -3,6 +3,7 @@ import PostList from "../../components/PostList/PostList.jsx";
 import NewPost from "../../components/NewPostForm/NewPost.jsx";
 import "./Forum.css"
 import Header from "../../components/Header/Header.jsx"
+import LoggedHeader from "../../components/Logged-Header/loggedHeader.jsx";
 
 function Foro() {
   const [posts, setPosts] = useState([]);
@@ -13,7 +14,7 @@ function Foro() {
 
   return (
     <>
-    <Header />
+    <LoggedHeader />
       <div>
         <section>
           <div className="main-div">
