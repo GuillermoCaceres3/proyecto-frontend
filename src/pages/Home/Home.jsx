@@ -10,14 +10,18 @@ import PricingSection from '../../components/PricingSection/PricingSection';
 import CommunityOpinions from '../../components/CommunityOpinions/CommunityOpinions';
 import Footer from '../../components/Footer/Footer';
 
+import './Home.css';
+
 const Home = () => (
   <div>
     <Header />
     <div style={{ height: "70px" }}></div>
     <ControlledCarousel />
     <GalleryCenteredGrid />
-    <HeroSection />
-    <RecipesGrid />
+    <div className='home-recepies-div'>
+      <HeroSection />
+      <RecipesGrid />
+    </div>
     <KitsComponent />
     <PricingSection />
     <CommunityOpinions />

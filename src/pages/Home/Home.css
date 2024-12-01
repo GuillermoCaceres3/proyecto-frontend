@@ -1,0 +1,8 @@
+.home-recepies-div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+    width: 70%;
+    margin: auto;
+}

@@ -12,6 +12,7 @@
 
 .card-body {
     width: 100%;
+    border-radius: 5rem;
 }
 
 .search-form {
@@ -37,7 +38,7 @@ input[type="search"] {
 }
 
 .title {
-    color: #480402!important;
+    color: #480402 !important;
     font-family: 'Arbutus Slab', serif;
 }
 
@@ -48,4 +49,33 @@ input[type="search"] {
 .btn {
     border-radius: 10px;
     border-width: 1px;
+}
+
+.fa,
+.far,
+.fas {
+    font-family: "Font Awesome 5 Free";
+}
+
+.form-control-borderless {
+    border: none;
+}
+
+.form-control-borderless:hover,
+.form-control-borderless:active,
+.form-control-borderless:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.row {
+    background-color: white;
+}
+
+.row {
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
 }
