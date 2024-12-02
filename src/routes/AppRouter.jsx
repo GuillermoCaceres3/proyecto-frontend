@@ -2,7 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "../pages/Login/Login";
 import Home from "../pages/Home/Home";
 import Register from "../pages/Register/Register";
-import MySlider from "../components/SliderPrueba/MySlider";
+import UserProfile from "../pages/User/UserProfile";
+import CartShop from "../pages/CartShop/CartShop";
 import Holiday from "../pages/Holiday/Holiday";
 import Foro from "../pages/Forum/Forum";
 import { GoogleOAuthProvider } from "@react-oauth/google"; 
@@ -16,8 +17,9 @@ export default function AppRouter() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/prueba" element={<MySlider />} />
           <Route path="/holiday" element={<Holiday />} />
+          <Route path="/profile" element={<UserProfile />} />
+          <Route path="/shop" element={<CartShop />}/>
           <Route path="/forum" element={<Foro />} />
           <Route path="/recipe-form" element={<SubmitRecipe />} />
         </Routes>
