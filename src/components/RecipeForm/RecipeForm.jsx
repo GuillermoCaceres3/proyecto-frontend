@@ -31,12 +31,12 @@ const RecipeForm = () => {
         console.error(`El array ${arrayName} no está definido.`);
         return;
       }
-  
+
       // Crea una copia del array y actualiza el valor del campo específico
       const updatedArray = [...array];
       updatedArray[index][field] =
         e.target.type === 'file' ? e.target.files[0] : e.target.value;
-  
+
       // Actualiza el estado correspondiente
       if (arrayName === 'ingredients') {
         setIngredients(updatedArray);
@@ -47,7 +47,7 @@ const RecipeForm = () => {
       console.error('Nombre de array inválido:', arrayName);
     }
   };
-  
+
 
   const validateFields = () => {
     const newErrors = [];
@@ -198,20 +198,20 @@ const RecipeForm = () => {
                 type="text"
                 placeholder="Número de paso"
                 value={step.stepNumber}
-                onChange={(e) => handleInputChange(e, 'stepNumber', 'steps', index)}
+                onChange={(e) => handleInputChange(e, index, 'stepNumber', 'steps')}
                 required
               />
               <Form.Control
                 as="textarea"
                 placeholder="Instrucción"
                 value={step.instruction}
-                onChange={(e) => handleInputChange(e, 'instruction', 'steps', index)}
+                onChange={(e) => handleInputChange(e, index, 'instruction', 'steps')}
                 required
               />
               <Form.Control
                 type="file"
                 accept="image/*"
-                onChange={(e) => handleInputChange(e, 'image', 'steps', index)}
+                onChange={(e) => handleInputChange(e, index, 'image', 'steps')}
                 required
               />
             </div>
