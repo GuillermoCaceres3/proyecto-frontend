@@ -138,7 +138,7 @@ const RecipeForm = () => {
           <Form.Control
             type="text"
             value={formFields.title}
-            onChange={(e) => handleInputChange(e, 'title')}
+            onChange={(e) => handleInputChange(e, null, 'title', 'formFields')}
             required
           />
         </Form.Group>
@@ -148,7 +148,7 @@ const RecipeForm = () => {
           <Form.Control
             as="textarea"
             value={formFields.description}
-            onChange={(e) => handleInputChange(e, 'description')}
+            onChange={(e) => handleInputChange(e, null, 'description', 'formFields')}
             required
           />
         </Form.Group>
@@ -226,7 +226,7 @@ const RecipeForm = () => {
           <Form.Control
             type="number"
             value={formFields.prepTime}
-            onChange={(e) => handleInputChange(e, 'prepTime')}
+            onChange={(e) => handleInputChange(e, null, 'prepTime', 'formFields')}
             required
           />
         </Form.Group>
@@ -236,7 +236,7 @@ const RecipeForm = () => {
           <Form.Control
             type="number"
             value={formFields.cookTime}
-            onChange={(e) => handleInputChange(e, 'cookTime')}
+            onChange={(e) => handleInputChange(e, null, 'cookTime', 'formFields')}
             required
           />
         </Form.Group>
@@ -246,7 +246,7 @@ const RecipeForm = () => {
           <Form.Control
             type="number"
             value={formFields.servings}
-            onChange={(e) => handleInputChange(e, 'servings')}
+            onChange={(e) => handleInputChange(e, null, 'servings', 'formFields')}
             required
           />
         </Form.Group>
