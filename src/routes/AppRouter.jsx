@@ -6,6 +6,7 @@ import MySlider from "../components/SliderPrueba/MySlider";
 import Holiday from "../pages/Holiday/Holiday";
 import Foro from "../pages/Forum/Forum";
 import { GoogleOAuthProvider } from "@react-oauth/google"; 
+import SubmitRecipe from "../pages/SubmitRecipe/SubmitRecipe";
 
 export default function AppRouter() {
   return (
@@ -18,6 +19,7 @@ export default function AppRouter() {
           <Route path="/prueba" element={<MySlider />} />
           <Route path="/holiday" element={<Holiday />} />
           <Route path="/forum" element={<Foro />} />
+          <Route path="/recipe-form" element={<SubmitRecipe />} />
         </Routes>
       </Router>
     </GoogleOAuthProvider>
