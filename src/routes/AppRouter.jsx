@@ -8,6 +8,8 @@ import Holiday from "../pages/Holiday/Holiday";
 import Foro from "../pages/Forum/Forum";
 import { GoogleOAuthProvider } from "@react-oauth/google"; 
 import SubmitRecipe from "../pages/SubmitRecipe/SubmitRecipe";
+import Recipe from "../pages/Recipe/Recipe";
+import AutoSubscription from "../components/AutoSubscription/AutoSubscription";
 
 export default function AppRouter() {
   return (
@@ -22,6 +24,9 @@ export default function AppRouter() {
           <Route path="/shop" element={<CartShop />}/>
           <Route path="/forum" element={<Foro />} />
           <Route path="/recipe-form" element={<SubmitRecipe />} />
+          <Route path="/shop-cart" element={<CartShop />} />
+          <Route path="/recipe" element={<Recipe />} />
+          <Route path="/paypalPrueba" element={<AutoSubscription />} />
         </Routes>
       </Router>
     </GoogleOAuthProvider>
