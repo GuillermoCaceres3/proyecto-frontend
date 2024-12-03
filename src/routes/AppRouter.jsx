@@ -27,13 +27,10 @@ export default function AppRouter() {
           <Route path="/shop" element={<CartShop />}/>
           <Route path="/forum" element={<Foro />} />
           <Route path="/recipe-form" element={<SubmitRecipe />} />
-<<<<<<< HEAD
           <Route path="/shop-cart" element={<CartShop />} />
           <Route path="/recipe" element={<Recipe />} />
           <Route path="/paypalPrueba" element={<AutoSubscription />} />
-=======
-          <Route path="/search-recipe" element={<TagsSearch />} />
->>>>>>> 813d853f611f3b5f97539f327817dfad6f62d8f1
+          <Route path="/recetas/:tag" element={<TagsSearch />} />
         </Routes>
       </Router>
     </GoogleOAuthProvider>
