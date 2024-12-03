@@ -8,6 +8,7 @@ import RecipesGrid from '../../components/RecipesGrid/RecipesGrid';
 import KitsComponent from '../../components/KitsComponent/KitsComponent';
 import PricingSection from '../../components/PricingSection/PricingSection';
 import CommunityOpinions from '../../components/CommunityOpinions/CommunityOpinions';
+import CommunityFeedback from '../../components/CommunityFeedback/CommunityFeedback';
 import Footer from '../../components/Footer/Footer';
 
 import './Home.css';
@@ -24,7 +25,8 @@ const Home = () => (
     </div>
     <KitsComponent />
     <PricingSection />
-    <CommunityOpinions />
+    {/*<CommunityOpinions />*/}
+    <CommunityFeedback />
     <Footer />
   </div>
 );

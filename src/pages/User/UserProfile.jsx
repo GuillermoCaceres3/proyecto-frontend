@@ -38,13 +38,69 @@ const UserProfile = () => {
         fetchData();
     }, []);
 
+    const handleDeleteRecipe = async (recipeId) => {
+        try {
+            const token = localStorage.getItem("token");
+            await axios.delete(`http://localhost:3000/api/recipes/${recipeId}`, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+    
+            setMyRecipes(prevRecipes => prevRecipes.filter(recipe => recipe._id !== recipeId));
+            setRecipes(prevRecipes => prevRecipes.filter(recipe => recipe._id !== recipeId));
+            
+            setUser(prevUser => ({
+                ...prevUser,
+                favoriteRecipes: prevUser.favoriteRecipes.filter(id => id !== recipeId),
+            }));
+    
+            alert("Receta eliminada con éxito");
+        } catch (error) {
+            console.error("Error deleting recipe: ", error);
+            alert("Hubo un error al eliminar la receta");
+        }
+    };
+    
+
     if (!user) {
-        return <div>Loading...</div>;
+        return <div>No user data found!</div>;  
     }
 
-    const favoriteRecipes = user.favoriteRecipes.map((recipeId) => {
-        return recipes.find(recipe => recipe._id === recipeId.toString());
-    });
+    const handleRemoveFromFavorites = async (recipeId) => {
+        try {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("No estás autenticado.");
+                return;
+            }
+    
+            const response = await axios.delete(
+                "http://localhost:3000/api/users/favorites", 
+                {
+                    headers: { Authorization: `Bearer ${token}` },
+                    data: { recipeId }, 
+                }
+            );
+    
+            setUser(prevUser => ({
+                ...prevUser,
+                favoriteRecipes: prevUser.favoriteRecipes.filter(id => id !== recipeId),
+            }));
+    
+            alert("Receta eliminada de tus favoritos");
+        } catch (error) {
+            console.error("Error removing from favorites: ", error);
+            alert("Hubo un error al eliminar la receta de favoritos");
+        }
+    };
+    
+
+    
+    
+    
+    const favoriteRecipes = user.favoriteRecipes
+    .map((recipeId) => recipes.find((recipe) => recipe._id.toString() === recipeId.toString()))
+    .filter((recipe) => recipe !== undefined);
+
 
 
     const toggleRecipes = () => {
@@ -156,6 +212,7 @@ const UserProfile = () => {
                                                         <button
                                                             className="btn btn-danger btn-sm"
                                                             title="Eliminar receta"
+                                                            onClick={() => handleDeleteRecipe(myRecipe._id)}
                                                         >
                                                             <i className="far fa-trash-alt"></i>
                                                         </button>
@@ -197,11 +254,12 @@ const UserProfile = () => {
                                             .map((recipe) => (
                                                 <tr key={recipe._id}>
                                                     <td className="recipe-td">{recipe.title}</td>
-                                                    <td className="recipe-td">{recipe.author.username || "no"}</td>
+                                                    <td className="recipe-td">{recipe.author.username}</td>
                                                     <td className="recipe-td accion">
                                                         <button
                                                             className="btn btn-danger btn-sm"
                                                             title="Eliminar receta"
+                                                            onClick={() => handleRemoveFromFavorites(recipe._id)}
                                                         >
                                                             <i className="far fa-trash-alt"></i>
                                                         </button>

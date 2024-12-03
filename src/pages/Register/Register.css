@@ -142,10 +142,11 @@
 
 /* Fondo sección derecha */
 .account-block {
-    background: url("/src/assets/img/top-view-table-full-food.jpg") no-repeat;
+    background: url("src/assets/img/top-view-table-full-food.jpg") no-repeat!important;
     background-size: cover;
     height: 100%;
     border-radius: 0 10px 10px 0;
+    background-color: black;
 }
 
 .error-message {

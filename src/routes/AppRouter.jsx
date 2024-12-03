@@ -11,6 +11,8 @@ import TagsSearch from "../pages/TagsSearch/TagsSearch"
 import Foro from "../pages/Forum/Forum";
 import { GoogleOAuthProvider } from "@react-oauth/google"; 
 import SubmitRecipe from "../pages/SubmitRecipe/SubmitRecipe";
+import Recipe from "../pages/Recipe/Recipe";
+import AutoSubscription from "../components/AutoSubscription/AutoSubscription";
 
 export default function AppRouter() {
   return (
@@ -27,7 +29,14 @@ export default function AppRouter() {
           <Route path="/shop" element={<CartShop />}/>
           <Route path="/forum" element={<Foro />} />
           <Route path="/recipe-form" element={<SubmitRecipe />} />
+          <Route path="/shop-cart" element={<CartShop />} />
+          <Route path="/recipe" element={<Recipe />} />
+          <Route path="/paypalPrueba" element={<AutoSubscription />} />
+<<<<<<< HEAD
           <Route path="/search-recipe" element={<TagsSearch />} />
+=======
+          <Route path="/recetas/:tag" element={<TagsSearch />} />
+>>>>>>> 5fae4568d0d86070eab8ee03b80310a653c0dd6a
         </Routes>
       </Router>
     </GoogleOAuthProvider>
