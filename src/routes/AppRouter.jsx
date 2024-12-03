@@ -4,6 +4,7 @@ import Home from "../pages/Home/Home";
 import Register from "../pages/Register/Register";
 import UserProfile from "../pages/User/UserProfile";
 import CartShop from "../pages/CartShop/CartShop";
+import Cultura from "../pages/Cultura/Cultura";
 import Holiday from "../pages/Holiday/Holiday";
 import KitsPage from "../pages/Kits/KitsPage";
 import TagsSearch from "../pages/TagsSearch/TagsSearch"
@@ -20,6 +21,7 @@ export default function AppRouter() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/holiday" element={<Holiday />} />
+          <Route path="/cultura" element={<Cultura />} />
           <Route path="/kits" element={<KitsPage />} />
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/shop" element={<CartShop />}/>
