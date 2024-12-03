@@ -1,0 +1,74 @@
+.faq-item {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    list-style: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-bottom: 15px;
+}
+
+@media (max-width: 400px) {
+    .kit-ingredientes-t {
+        font-size: 28px;
+    }
+
+    .kit-ingredientes-p {
+        font-size: 18px;
+    }
+
+    .kits-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .kit-button {
+        height: 2rem;
+        font-size: 12px;
+        margin: 0px;
+    }
+
+    .pyr-c {
+        padding: 1rem
+    }
+
+    .faq-title {
+        font-size: 1.5rem;
+    }
+
+    .faq-item summary {
+        font-size: 14px !important;
+    }
+
+    .faq-item p {
+        font-size: 13px;
+    }
+}
+
+.faq-item summary {
+    font-size: 20px;
+    font-family: 'Raleway';
+    cursor: pointer;
+    position: relative;
+    padding: 15px;
+    list-style: none;
+    color: #480402;
+}
+
+.faq-item summary::before {
+    content: '+';
+    color: #df4c40;
+    position: absolute;
+    right: 10px;
+    font-size: 35px;
+    text-align: center;
+    transition: transform 0.5s;
+}
+
+.faq-item[open] summary::before {
+    content: '-';
+    transform: rotate(180deg);
+}
+
+.faq-item p {
+    margin: 20px;
+    color: #9d6341;
+}
