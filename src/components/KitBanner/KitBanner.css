@@ -1,0 +1,52 @@
+.kit-banner {
+    height: 800px;
+}
+
+.container-k {
+    background: url("/src/assets/img/SazónBox\ \(Sitio\ web\)-2.png") bottom / cover;
+    width: 100vw;
+    max-width: 100vw;
+}
+
+.kit-col {
+    padding: 0px 2px;
+}
+
+.kit-banner-container {
+    max-width: 350px;
+}
+
+.kit-banner-title {
+    font-family: 'Arbutus Slab', serif !important;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #480402;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.kit-banner-description {
+    color: #663A21;
+    font-size: 1.2rem;
+    width: 320px;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.kit-banner-button {
+    background-color: #d69977 !important;
+    border-color: #82583f !important;
+    border-radius: 15px !important;
+    color: var(--bs-body-bg);
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.kit-banner-button:hover {
+
+        background-color: #fcaf8e !important;
+        color: #663a21 !important;
+    
+}
