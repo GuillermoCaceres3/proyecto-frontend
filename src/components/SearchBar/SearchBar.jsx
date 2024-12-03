@@ -4,12 +4,12 @@ import "../../assets/bootstrap/css/bootstrap.min.css";
 import './SearchBar.css';
 
 const GalleryCenteredGrid = () => (
-    <div className="gallery-centered-grid">
+    <div className="search-gallery-centered-grid">
         <div className="container d-flex flex-column align-items-center py-4 py-xl-5">
             <div className="row mb-5">
                 <div className="text-center mx-auto">
-                    <h2 className="title">Encuentra tus recetas favoritas</h2>
-                    <p className="description">
+                    <h2 className="search-title">Encuentra tus recetas favoritas</h2>
+                    <p className="search-description">
                         Sazónbox será tu sitio preferido, encuentra desde las recetas más fáciles hasta las más elaboradas en un solo lugar.
                     </p>
                 </div>
