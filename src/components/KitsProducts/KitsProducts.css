@@ -1,0 +1,70 @@
+.kits-container {
+    padding-top: 0px!important;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.kit-card {
+    background: #FFF0E7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.kit-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.kit-content {
+    padding: 1rem;
+}
+
+.kit-title {
+    font-family: "Arbutus Slab", serif;
+    color: #482917;
+    margin: 0.5rem 0;
+}
+
+.kit-description {
+    color: #482917;
+    margin: 0.5rem 0;
+}
+
+.kit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.kit-button {
+    background-color: #FFCBBA;
+    margin: 8px;
+    border-color: #B36639;
+    color: #482917;
+    font-family: 'Arbutus Slab', serif;
+    border-radius: 15px;
+}
+
+.kit-button:hover {
+    background-color: #fcaf8e;
+    color: #ffffff;
+    border-color: #f98972;
+    border-width: 1px;
+}
+
+.cart-icon {
+    margin-left: 8px;
+
+}
+
+.kit-price {
+    color: #482917;
+    font-weight: bold;
+    margin-right: 10px;
+}

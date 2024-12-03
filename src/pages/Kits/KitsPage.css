@@ -1,0 +1,36 @@
+.kit-funcion {
+    color: var(--bs-danger-text-emphasis);
+    font-family: 'Arbutus Slab', serif;
+    font-size: 3rem;
+    height: auto;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+}
+
+.kit-parr {
+    font-size: 20px;
+    color: rgb(57, 27, 9);
+}
+
+.kit-ingredientes-t {
+    font-family: 'Arbutus Slab', serif;
+    color: #480402;
+    font-size: 2.5rem;
+}
+
+.kit-ingredientes-p {
+    color: #663A21;
+}
+
+.pyr-c {
+    padding: 0rem 3rem;
+    margin-bottom: 3rem;
+}
+
+.faq-title {
+    font-size: 2rem;
+    margin: 30px 10px;
+    font-family: 'Arbutus Slab';
+    color: #391b09;
+    text-align: center;
+}
