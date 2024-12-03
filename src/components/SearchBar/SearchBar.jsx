@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import "../../assets/bootstrap/css/bootstrap.min.css";
 import './SearchBar.css';
 
-const GalleryCenteredGrid = () => (
+const GalleryCenteredGrid = () => {
+
+    const [searchTerm, setSearchTerm] = useState('');
+    const navigate = useNavigate();
+
+    const handleChange = (event) => {
+        setSearchTerm(event.target.value);
+      };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        if (searchTerm) {
+          navigate(`/recetas/${searchTerm}`); 
+        }
+    };
+    
+    return(
     <div className="search-gallery-centered-grid">
         <div className="container d-flex flex-column align-items-center py-4 py-xl-5">
             <div className="row mb-5">
@@ -20,13 +37,15 @@ const GalleryCenteredGrid = () => (
                         <div className="col-md-10 col-xxl-10 offset-md-1">
                             <div className="card">
                                 <div className="card-body">
-                                    <form className="search-form">
+                                    <form className="search-form" onSubmit={handleSubmit}>
                                         <i className="fas fa-search"></i>
                                         <input
                                             className="form-control"
                                             type="search"
                                             placeholder="Busca por recetas o ingredientes"
                                             name="searchbar"
+                                            value={searchTerm}
+                                            onChange={handleChange}
                                         />
                                         <button className="btn btn-success" type="submit">
                                             Buscar
@@ -41,5 +60,6 @@ const GalleryCenteredGrid = () => (
         </div>
     </div>
 );
+}
 
 export default GalleryCenteredGrid;
