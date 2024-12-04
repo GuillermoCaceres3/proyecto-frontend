@@ -40,7 +40,7 @@ const PricingSection = () => {
                         </div>
                     </div>
                     {/* Plan Premium */}
-                    <div className="col-12 col-sm-8 col-md-6 col-lg-4">
+                    <div className="col-12 col-sm-8 col-md-6 col-lg-4 sub-plan">
                         <div className="single-price-plan active">
                             <div className="side-shape"></div>
                             <div className="title">
