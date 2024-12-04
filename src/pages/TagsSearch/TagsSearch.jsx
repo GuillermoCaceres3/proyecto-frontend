@@ -13,21 +13,21 @@ const TagsSearch = () => {
 
     useEffect(() => {
         const fetchRecipes = async () => {
-            try {
-                const token = localStorage.getItem("token"); 
-                const response = await axios.get(`http://localhost:3000/api/recipes/tag/${tag}`, {
-                    headers: { Authorization: `Bearer ${token}` },
-                  });
-                setRelatedRecipes(response.data);  
-                setLoading(false);
-            } catch (err) {
-                setError("Error al obtener las recetas.");
-                setLoading(false);
-            }
-        };
+            const token = localStorage.getItem("token");
+            console.log("Token desde localStorage:", token);  
+   
+            const headers = token && token !== "null" ? { Authorization: `Bearer ${token}` } : {};  
+   
+            const response = await axios.get(`${import.meta.env.VITE_API_URL}/recipes/tag/${tag}`, {
+                headers: headers,
+            });
 
+            setRelatedRecipes(response.data);  
+            setLoading(false);
+        };
         fetchRecipes();
-    }, [tag]);  
+    }, [tag]);
+   
 
     if (loading) {
         return <p>Cargando recetas...</p>;
@@ -48,7 +48,6 @@ const TagsSearch = () => {
             <div className="results-grid">
                 {relatedRecipes.length > 0 ? (
                     relatedRecipes.map((recipe) => (
-                        console.log(recipe.photos[0]),
                         <div key={recipe.id} className="recipe-card">
                             <img
                                 className="recipe-image"

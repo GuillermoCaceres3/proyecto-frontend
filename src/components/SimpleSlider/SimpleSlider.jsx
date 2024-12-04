@@ -8,7 +8,7 @@ import "./SimpleSlider.css";
 const SimpleSlider = () => {
     useEffect(() => {
         const scripts = [
-            "https://code.jquery.com/jquery-3.6.0.min.js", // Cargar jQuery desde un CDN
+            "https://code.jquery.com/jquery-3.6.0.min.js", 
             "src/assets/js/Simple-Slider-swiper-bundle.min.js",
             "src/assets/js/Simple-Slider.js",
             "src/assets/js/Swipe-Slider-7-script.min.js",
@@ -29,14 +29,13 @@ const SimpleSlider = () => {
         (async () => {
             try {
                 for (const script of scripts) {
-                    await loadScript(script); // Carga secuencial
+                    await loadScript(script); 
                 }
             } catch (err) {
                 console.error("Error al cargar scripts:", err);
             }
         })();
 
-        // Limpieza al desmontar el componente
         return () => {
             scripts.forEach((script) => {
                 const scriptElement = document.querySelector(`script[src="${script}"]`);
@@ -49,7 +48,6 @@ const SimpleSlider = () => {
         <div className="simple-slider">
             <div className="swiper-container">
                 <div className="swiper-wrapper">
-                    {/* Slides */}
                     <div className="swiper-slide slide-1">
                         <div className="container">
                             <div className="row">

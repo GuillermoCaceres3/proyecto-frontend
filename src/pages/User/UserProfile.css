@@ -156,4 +156,9 @@ border-radius: 10px;
  .col-sm-9 {
     padding-left: 10px; 
  }
+
+ .row .user-a{
+    display: flex;
+    flex-direction: row;
+ }
  

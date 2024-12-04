@@ -14,17 +14,17 @@ const UserProfile = () => {
         const fetchData = async () => {
             try {
                 const token = localStorage.getItem("token"); 
-                const userData = await axios.get("http://localhost:3000/api/users/me", {
+                const userData = await axios.get(`${import.meta.env.VITE_API_URL}/users/me`, {
                     headers: { Authorization: `Bearer ${token}` },
                   });
                 setUser(userData.data);
 
-                const myRecipesData = await axios.get("http://localhost:3000/api/recipes/my-recipes",{
+                const myRecipesData = await axios.get(`${import.meta.env.VITE_API_URL}/recipes/my-recipes`,{
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setMyRecipes(myRecipesData.data);
 
-                const recipesData = await axios.get("http://localhost:3000/api/recipes",{
+                const recipesData = await axios.get(`${import.meta.env.VITE_API_URL}/recipes`,{
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setRecipes(recipesData.data);
@@ -41,7 +41,7 @@ const UserProfile = () => {
     const handleDeleteRecipe = async (recipeId) => {
         try {
             const token = localStorage.getItem("token");
-            await axios.delete(`http://localhost:3000/api/recipes/${recipeId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/recipes/${recipeId}`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
     
@@ -74,7 +74,7 @@ const UserProfile = () => {
             }
     
             const response = await axios.delete(
-                "http://localhost:3000/api/users/favorites", 
+                `${import.meta.env.VITE_API_URL}/users/favorites`, 
                 {
                     headers: { Authorization: `Bearer ${token}` },
                     data: { recipeId }, 
@@ -148,19 +148,19 @@ const UserProfile = () => {
                 <div className="col-md-8">
     <div className="card mb-3">
         <div className="card-body">
-            <div className="row">
+            <div className="row user-a">
                 <div className="col-sm-3 title">Username:</div>
-                <div className="col-sm-9 description">{user.username}</div>
+                <div className="profile-description">{user.username}</div>
             </div>
             <hr />
             <div className="row">
                 <div className="col-sm-3 title">Email:</div>
-                <div className="col-sm-9 description">{user.email}</div>
+                <div className="profile-description">{user.email}</div>
             </div>
             <hr />
             <div className="row">
-                <div className="col-sm-3 title">Tipo de plan:</div>
-                <div className="col-sm-9 description">{user.userType}</div>
+                <div className="col-sm-3 title">Tipo de plan:</div>,
+                <div className="profile-description">{user.userType}</div>
             </div>
         </div>
     </div>
