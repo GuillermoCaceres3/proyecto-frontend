@@ -57,11 +57,7 @@ const RecipeForm = () => {
         return;
       }
       const response = await axios.post(
-<<<<<<< HEAD
         `${import.meta.env.VITE_API_URL}/recipes`,
-=======
-        import.meta.env.VITE_API_URL + '/recipes',
->>>>>>> origin/main
         formData,
         {
           headers: {
