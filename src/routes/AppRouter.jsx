@@ -34,7 +34,6 @@ export default function AppRouter() {
           <Route path="/paypalPrueba" element={<AutoSubscription />} />
           <Route path="/search-recipe" element={<TagsSearch />} />
           <Route path="/recetas/:tag" element={<TagsSearch />} />
-          <Route path="/recetas/:tag" element={<TagsSearch />} />
           <Route path="/popular" element={<Popular />}/>
         </Routes>
       </Router>
