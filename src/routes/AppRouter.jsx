@@ -14,9 +14,19 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import SubmitRecipe from "../pages/SubmitRecipe/SubmitRecipe";
 //import Recipe from "../pages/Recipe/Recipe";
 import AutoSubscription from "../components/AutoSubscription/AutoSubscription";
+import ProtectedRoute from "./ProtectedRoute";
+import { useContext } from "react";
+import { AuthContext } from "./AuthContext";
+
 
 export default function AppRouter() {
+
+
+  const {token, isLoading} = useContext(AuthContext);
+  if (isLoading) return <div>Loading...</div>;
+
   return (
+<<<<<<< HEAD
     <GoogleOAuthProvider clientId="456436810257-6t3nlnbqi1n1br8bcdpenknk0n9b9ubh.apps.googleusercontent.com">
       <Router>
         <Routes>
@@ -36,5 +46,39 @@ export default function AppRouter() {
         </Routes>
       </Router>
     </GoogleOAuthProvider>
+=======
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/holiday" element={<Holiday />} />
+        <Route path="/cultura" element={<Cultura />} />
+        <Route path="/kits" element={<KitsPage />} />
+        <Route path="/forum" element={<Foro />} />
+        <Route path="/recetas/:tag" element={<TagsSearch />} />
+        <Route path="/popular" element={<Popular />} />
+        <Route path="/search-recipe" element={<TagsSearch />} />
+
+        <Route element={<ProtectedRoute canActive={!!token} redirectPath="/login" />}>
+        <Route path="/profile" element={<UserProfile />} />
+      </Route>
+  
+      <Route element={<ProtectedRoute canActive={!!token} redirectPath="/login" />}>
+        <Route path="/shop" element={<CartShop/>} />
+      </Route>
+
+      <Route element={<ProtectedRoute canActive={!!token} redirectPath="/login" />}>
+        <Route path="/recipe-form" element={<SubmitRecipe />} />
+      </Route>
+      
+      <Route element={<ProtectedRoute canActive={!!token} redirectPath="/login" />}>
+        <Route path="/paypal-prueba" element={<AutoSubscription />} />
+      </Route>
+      </Routes>
+    </Router>
+  </GoogleOAuthProvider>
+>>>>>>> refs/remotes/origin/main
   );
 }

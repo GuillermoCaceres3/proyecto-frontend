@@ -12,7 +12,7 @@ function LoggedHeader(){
     async function fetchUserData() {
       try {
         const token = localStorage.getItem("token"); 
-        const response = await axios.get("http://localhost:3000/api/users/me", {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/users/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser(response.data);
@@ -34,11 +34,13 @@ function LoggedHeader(){
         href="#"
       >
         <span className="d-flex justify-content-center align-items-center bs-icon-sm bs-icon-rounded bs-icon-semi-white me-2 bs-icon">
-          <img
-            src={SazonLogo}
-            className="sazon-logo"
-            alt="Logo SazónBox"
-          />
+        <a href="/">
+                <img
+                  src={SazonLogo}
+                  className="logo-img"
+                  alt="SazónBox Logo"
+                />
+              </a>
         </span>
         <span className="text-center d-xxl-flex sazón-title">
           SazónBox
@@ -72,10 +74,10 @@ function LoggedHeader(){
             </div>
           </li>
           <li className="nav-item">
-            <a className="nav-link popular-link" href="#">Popular</a>
+            <a className="nav-link popular-link" href="/popular">Popular</a>
           </li>
           <li className="nav-item">
-            <a className="nav-link kits-link" href="kits.html">
+            <a className="nav-link kits-link" href="/kits">
               Kits de ingredientes
             </a>
           </li>
@@ -97,17 +99,17 @@ function LoggedHeader(){
             </div>
           </li>
           <li className="nav-item">
-            <a className="nav-link dietas-link" href="#">Dietas Especiales</a>
+            <a className="nav-link dietas-link" href="/holiday">Recetas de temporada</a>
           </li>
           <li className="nav-item">
-            <a className="nav-link foro-link" href="forum.html">Foro</a>
+            <a className="nav-link foro-link" href="/forum">Foro</a>
           </li>
         </ul>
         <div className="navbar-buttons">
           <a
             className="btn btn-primary add-recipe-btn"
             role="button"
-            href="create-recipe.html"
+            href="/recipe-form"
           >
             Agregar receta
           </a>

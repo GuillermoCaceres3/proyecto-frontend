@@ -13,21 +13,21 @@ const TagsSearch = () => {
 
     useEffect(() => {
         const fetchRecipes = async () => {
-            try {
-                const token = localStorage.getItem("token"); 
-                const response = await axios.get(`http://localhost:3000/api/recipes/tag/${tag}`, {
-                    headers: { Authorization: `Bearer ${token}` },
-                  });
-                setRelatedRecipes(response.data);  
-                setLoading(false);
-            } catch (err) {
-                setError("Error al obtener las recetas.");
-                setLoading(false);
-            }
-        };
+            const token = localStorage.getItem("token");
+            console.log("Token desde localStorage:", token);  
+   
+            const headers = token && token !== "null" ? { Authorization: `Bearer ${token}` } : {};  
+   
+            const response = await axios.get(`${import.meta.env.VITE_API_URL}/recipes/tag/${tag}`, {
+                headers: headers,
+            });
 
+            setRelatedRecipes(response.data);  
+            setLoading(false);
+        };
         fetchRecipes();
-    }, [tag]);  
+    }, [tag]);
+   
 
     if (loading) {
         return <p>Cargando recetas...</p>;
@@ -51,9 +51,8 @@ const TagsSearch = () => {
                         <div key={recipe.id} className="recipe-card">
                             <img
                                 className="recipe-image"
-                                src={recipe.image || '/default-image.jpg'}  
-                                alt={recipe.title}
-                            />
+                                src={recipe.photos[0] ? `http://localhost:3000${(recipe.photos[0])}` : '/default-image.jpg'}
+                                />
                             <h3 className="recipe-title">{recipe.title}</h3>
                             <p className="recipe-description">{recipe.description}</p>
                             <h4>Ingredientes</h4>

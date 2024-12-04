@@ -1,127 +1,132 @@
 import React, { useState } from 'react';
 import { Form, Button, InputGroup, Alert } from 'react-bootstrap';
-
+import axios from 'axios';
 import './RecipeForm.css';
 
 const RecipeForm = () => {
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
   const [ingredients, setIngredients] = useState([{ name: '', quantity: '', unit: '' }]);
-  const [steps, setSteps] = useState([{ stepNumber: '', instruction: '', image: null }]);
+  const [steps, setSteps] = useState([{ stepNumber: 1, instruction: '' }]);
+  const [tags, setTags] = useState([]);
+  const [prepTime, setPrepTime] = useState('');
+  const [cookTime, setCookTime] = useState('');
+  const [servings, setServings] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [errors, setErrors] = useState([]);
-  const [tags, setTags] = useState('');
-  const [formFields, setFormFields] = useState({
-    title: '',
-    description: '',
-    prepTime: '',
-    cookTime: '',
-    servings: '',
-  });
 
-  const allowedUnits = ['g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'cup', 'pcs'];
-  const allowedTagsPattern = /^[a-zA-ZáéíóúñÁÉÍÓÚÑ, ]*$/;
-  const allowedIngredientNamePattern = /^[a-zA-ZáéíóúñÁÉÍÓÚÑ ]*$/;
-
-  const handleInputChange = (e, index, field, arrayName) => {
-    if (arrayName === 'formFields') {
-      // Actualiza los campos principales del formulario
-      setFormFields({ ...formFields, [field]: e.target.value });
-    } else if (arrayName === 'ingredients' || arrayName === 'steps') {
-      // Verifica que el estado correspondiente exista
-      const array = arrayName === 'ingredients' ? ingredients : steps;
-      if (!array) {
-        console.error(`El array ${arrayName} no está definido.`);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    
+    const validationErrors = validateFields();
+    if (validationErrors.length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+  
+    const formData = new FormData();
+    formData.append('title', title);
+    formData.append('description', description);
+    formData.append('prepTime', prepTime);
+    formData.append('cookTime', cookTime);
+    formData.append('servings', servings);
+    formData.append('tags', tags);
+  
+    formData.append('tags', JSON.stringify(tags));  
+  
+    ingredients.forEach((ingredient, index) => {
+      formData.append(`ingredients[${index}][name]`, ingredient.name);
+      formData.append(`ingredients[${index}][quantity]`, ingredient.quantity);
+      formData.append(`ingredients[${index}][unit]`, ingredient.unit);
+    });
+  
+    steps.forEach((step, index) => {
+      formData.append(`steps[${index}][stepNumber]`, step.stepNumber);
+      formData.append(`steps[${index}][instruction]`, step.instruction);
+    });
+  
+    Array.from(photos).forEach((file) => {
+      formData.append('photos', file);
+    });
+  
+  
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        setErrors(['Token de autenticación no encontrado. Por favor, inicie sesión.']);
         return;
       }
-
-      // Crea una copia del array y actualiza el valor del campo específico
-      const updatedArray = [...array];
-      updatedArray[index][field] =
-        e.target.type === 'file' ? e.target.files[0] : e.target.value;
-
-      // Actualiza el estado correspondiente
-      if (arrayName === 'ingredients') {
-        setIngredients(updatedArray);
-      } else if (arrayName === 'steps') {
-        setSteps(updatedArray);
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/recipes`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data',
+          },
+        }
+      );
+      if (response.status === 201) {
+        alert('Receta creada con éxito');
+        setTitle('');
+        setDescription('');
+        setIngredients([{ name: '', quantity: '', unit: '' }]);
+        setSteps([{ stepNumber: '', instruction: '' }]);
+        setTags('');
+        setPrepTime('');
+        setCookTime('');
+        setServings('');
+        setPhotos([]);
+        setErrors([]); 
       }
-    } else {
-      console.error('Nombre de array inválido:', arrayName);
+    } catch (error) {
+      if (error.response) {
+        setErrors([error.response.data.message || 'Error al crear la receta']);
+      } else {
+        setErrors(['Hubo un problema con la solicitud']);
+      }
     }
   };
-
+  
+  
 
   const validateFields = () => {
     const newErrors = [];
 
-    // Validar campos principales
-    Object.entries(formFields).forEach(([key, value]) => {
-      if (!value.trim()) newErrors.push(`${key.charAt(0).toUpperCase() + key.slice(1)} no puede estar vacío.`);
-    });
+    if (!title.trim()) newErrors.push('El título no puede estar vacío.');
+    if (!description.trim()) newErrors.push('La descripción no puede estar vacía.');
+    if (!prepTime.trim()) newErrors.push('El tiempo de preparación no puede estar vacío.');
+    if (!cookTime.trim()) newErrors.push('El tiempo de cocción no puede estar vacío.');
+    if (!servings.trim()) newErrors.push('Las porciones no pueden estar vacías.');
 
-    // Validar ingredientes
     ingredients.forEach((ingredient, index) => {
-      if (!ingredient.name.trim() || !allowedIngredientNamePattern.test(ingredient.name)) {
-        newErrors.push(`Ingrediente #${index + 1}: Nombre inválido o vacío.`);
-      }
-      if (!ingredient.quantity.trim()) {
-        newErrors.push(`Ingrediente #${index + 1}: Cantidad no puede estar vacía.`);
-      }
-      if (!allowedUnits.includes(ingredient.unit.trim())) {
-        newErrors.push(`Ingrediente #${index + 1}: Unidad inválida.`);
-      }
+      if (!ingredient.name.trim()) newErrors.push(`Ingrediente #${index + 1}: Nombre no puede estar vacío.`);
+      if (!ingredient.quantity.trim()) newErrors.push(`Ingrediente #${index + 1}: Cantidad no puede estar vacía.`);
+      if (!ingredient.unit.trim()) newErrors.push(`Ingrediente #${index + 1}: Unidad no puede estar vacía.`);
     });
 
-    // Validar pasos
     steps.forEach((step, index) => {
-      if (!step.stepNumber.trim()) {
-        newErrors.push(`Paso #${index + 1}: Número de paso no puede estar vacío.`);
-      }
-      if (!step.instruction.trim()) {
-        newErrors.push(`Paso #${index + 1}: Instrucción no puede estar vacía.`);
-      }
-      if (!step.image) {
-        newErrors.push(`Paso #${index + 1}: Imagen requerida.`);
-      }
+      if (!step.stepNumber) newErrors.push(`Paso #${index + 1}: Número de paso no puede estar vacío.`);
+      if (!step.instruction.trim()) newErrors.push(`Paso #${index + 1}: Instrucción no puede estar vacía.`);
     });
 
-    // Validar etiquetas
-    if (tags && !allowedTagsPattern.test(tags)) {
-      newErrors.push('Las etiquetas solo pueden contener letras, comas, espacios, tildes y la letra "ñ".');
-    }
+    if (!photos || photos.length === 0) newErrors.push('Debe incluir al menos una foto.');
 
     return newErrors;
   };
 
   const handleAddIngredient = () => {
-    if (!ingredients.some((ing) => !ing.name.trim() || !ing.quantity.trim() || !ing.unit.trim())) {
-      setIngredients([...ingredients, { name: '', quantity: '', unit: '' }]);
-    } else {
-      setErrors(['Por favor, complete todos los campos de ingredientes antes de agregar uno nuevo.']);
-    }
+    setIngredients([...ingredients, { name: '', quantity: '', unit: '' }]);
   };
 
   const handleAddStep = () => {
-    if (!steps.some((step) => !step.stepNumber.trim() || !step.instruction.trim() || !step.image)) {
-      setSteps([...steps, { stepNumber: '', instruction: '', image: null }]);
-    } else {
-      setErrors(['Por favor, complete todos los campos de pasos antes de agregar uno nuevo.']);
-    }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validateFields();
-    if (validationErrors.length > 0) {
-      setErrors(validationErrors);
-    } else {
-      setErrors([]);
-      console.log('Formulario válido:', { ...formFields, ingredients, steps, tags });
-    }
+    setSteps([...steps, { stepNumber: '', instruction: '' }]);
   };
 
   return (
-    <div className="form-div" style={{ marginTop: '1rem', marginBottom: '2rem' }}>
+    <div className="form-div">
       <h2>Agregar nueva receta</h2>
-      <Form onSubmit={handleSubmit} className="recipe-form">
+      <Form className="recipe-form" onSubmit={handleSubmit}>
         {errors.length > 0 && (
           <Alert variant="danger">
             <ul>
@@ -132,13 +137,12 @@ const RecipeForm = () => {
           </Alert>
         )}
 
-
         <Form.Group controlId="title">
           <Form.Label>Título:</Form.Label>
           <Form.Control
             type="text"
-            value={formFields.title}
-            onChange={(e) => handleInputChange(e, null, 'title', 'formFields')}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
             required
           />
         </Form.Group>
@@ -147,15 +151,22 @@ const RecipeForm = () => {
           <Form.Label>Descripción:</Form.Label>
           <Form.Control
             as="textarea"
-            value={formFields.description}
-            onChange={(e) => handleInputChange(e, null, 'description', 'formFields')}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
             required
           />
         </Form.Group>
 
         <Form.Group>
           <Form.Label>Fotos principal de la Receta:</Form.Label>
-          <Form.Control type="file" accept="image/*" multiple required />
+          <Form.Control
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={(e) => setPhotos(e.target.files)}
+            name="photos"
+            required
+          />
         </Form.Group>
 
         <div className="recipe-form-section">
@@ -166,28 +177,38 @@ const RecipeForm = () => {
                 type="text"
                 placeholder="Nombre del ingrediente"
                 value={ingredient.name}
-                onChange={(e) => handleInputChange(e, index, 'name', 'ingredients')}
+                onChange={(e) => {
+                  const newIngredients = [...ingredients];
+                  newIngredients[index].name = e.target.value;
+                  setIngredients(newIngredients);
+                }}
                 required
               />
               <Form.Control
                 type="text"
                 placeholder="Cantidad"
                 value={ingredient.quantity}
-                onChange={(e) => handleInputChange(e, index, 'quantity', 'ingredients')}
+                onChange={(e) => {
+                  const newIngredients = [...ingredients];
+                  newIngredients[index].quantity = e.target.value;
+                  setIngredients(newIngredients);
+                }}
                 required
               />
               <Form.Control
                 type="text"
                 placeholder="Unidad"
                 value={ingredient.unit}
-                onChange={(e) => handleInputChange(e, index, 'unit', 'ingredients')}
+                onChange={(e) => {
+                  const newIngredients = [...ingredients];
+                  newIngredients[index].unit = e.target.value;
+                  setIngredients(newIngredients);
+                }}
                 required
               />
             </InputGroup>
           ))}
-          <Button onClick={handleAddIngredient}>
-            Agregar Ingrediente
-          </Button>
+          <Button onClick={handleAddIngredient}>Agregar Ingrediente</Button>
         </div>
 
         <div className="recipe-form-section">
@@ -198,35 +219,35 @@ const RecipeForm = () => {
                 type="text"
                 placeholder="Número de paso"
                 value={step.stepNumber}
-                onChange={(e) => handleInputChange(e, index, 'stepNumber', 'steps')}
+                onChange={(e) => {
+                  const newSteps = [...steps];
+                  newSteps[index].stepNumber = e.target.value;
+                  setSteps(newSteps);
+                }}
                 required
               />
               <Form.Control
                 as="textarea"
                 placeholder="Instrucción"
                 value={step.instruction}
-                onChange={(e) => handleInputChange(e, index, 'instruction', 'steps')}
-                required
-              />
-              <Form.Control
-                type="file"
-                accept="image/*"
-                onChange={(e) => handleInputChange(e, index, 'image', 'steps')}
+                onChange={(e) => {
+                  const newSteps = [...steps];
+                  newSteps[index].instruction = e.target.value;
+                  setSteps(newSteps);
+                }}
                 required
               />
             </div>
           ))}
-          <Button onClick={handleAddStep}>
-            Agregar Paso
-          </Button>
+          <Button onClick={handleAddStep}>Agregar Paso</Button>
         </div>
 
         <Form.Group controlId="prepTime">
           <Form.Label>Tiempo de Preparación (min):</Form.Label>
           <Form.Control
             type="number"
-            value={formFields.prepTime}
-            onChange={(e) => handleInputChange(e, null, 'prepTime', 'formFields')}
+            value={prepTime}
+            onChange={(e) => setPrepTime(e.target.value)}
             required
           />
         </Form.Group>
@@ -235,8 +256,8 @@ const RecipeForm = () => {
           <Form.Label>Tiempo de Cocción (min):</Form.Label>
           <Form.Control
             type="number"
-            value={formFields.cookTime}
-            onChange={(e) => handleInputChange(e, null, 'cookTime', 'formFields')}
+            value={cookTime}
+            onChange={(e) => setCookTime(e.target.value)}
             required
           />
         </Form.Group>
@@ -245,8 +266,8 @@ const RecipeForm = () => {
           <Form.Label>Porciones:</Form.Label>
           <Form.Control
             type="number"
-            value={formFields.servings}
-            onChange={(e) => handleInputChange(e, null, 'servings', 'formFields')}
+            value={servings}
+            onChange={(e) => setServings(e.target.value)}
             required
           />
         </Form.Group>
@@ -255,16 +276,16 @@ const RecipeForm = () => {
           <Form.Label>Etiquetas (separadas por comas):</Form.Label>
           <Form.Control
             type="text"
-            value={tags}
-            onChange={(e) => setTags(e.target.value)}
+            value={tags.join(', ')}
+            onChange={(e) => setTags(e.target.value.split(',').map(tag => tag.trim()))}
           />
         </Form.Group>
 
-        <Button type="submit">
-          Guardar Receta
-        </Button>      </Form>
+        <Button type="submit">Guardar Receta</Button>
+      </Form>
     </div>
   );
 };
 
 export default RecipeForm;
+

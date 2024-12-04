@@ -1,4 +1,7 @@
-import React from "react";
+import React, { useState } from 'react';
+
+import { createPayment } from '../../services/paypalService';
+
 import Header from "../../components/Header/Header.jsx";
 import "./CartShop.css"
 
@@ -54,7 +57,7 @@ const CartShop = () => {
     // Función para eliminar un artículo del carrito
     const removeItem = async (id) => {
         try {
-            await fetch(`http://localhost:3000/cart/${id}`, {
+            await fetch(`h`${import.meta.env.VITE_API_URL}/cart``, {
                 method: "DELETE",
             });
             setCartItems((items) => items.filter((item) => item.id !== id));
@@ -66,11 +69,39 @@ const CartShop = () => {
         fetchCartItems();
     }, []);
 */
+
+    const [error, setError] = useState(null);
+
+    const handlePayment = async () => {
+        setError(null);
+        try {
+            const amount = cartItems
+                .reduce((total, item) => total + item.price * item.quantity, 0)
+                .toFixed(2); 
+    
+            const paymentData = { amount: amount, };
+    
+            const result = await createPayment(paymentData);
+    
+            const approvalUrl = result.data?.approvalUrl;
+    
+            if (approvalUrl) {
+                window.location.href = approvalUrl;
+            } else {
+                throw new Error('Approval URL not found.');
+            }
+        } catch (err) {
+            console.error(err);
+            setError('Error al iniciar el pago. Por favor, inténtalo de nuevo.');
+        }
+    };
+    
+
     return (
         <>
             <Header />
             <div className="cart-container">
-                <h1 className="cart-title">SazónBox Shop</h1> 
+                <h1 className="cart-title">SazónBox Shop</h1>
                 <div className="cart-items">
                     {cartItems.map((item) => (
                         <div className="cart-item" key={item.id}>
@@ -100,7 +131,7 @@ const CartShop = () => {
                             .reduce((total, item) => total + item.price * item.quantity, 0)
                             .toFixed()}
                     </p>
-                    <button className="checkout-button">Realizar Compra</button>
+                    <button className="checkout-button" onClick={handlePayment}>Realizar Compra</button>
                 </div>
             </div>
         </>

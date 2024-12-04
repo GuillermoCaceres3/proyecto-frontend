@@ -11,7 +11,6 @@ const CommentSection = ({ article }) => {
             }
         }
     >
-        {/* Placeholder Text */}
         Comments
     </CommentCount>
 }

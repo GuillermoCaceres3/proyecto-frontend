@@ -19,7 +19,6 @@ const PricingSection = () => {
                     </div>
                 </div>
                 <div className="row justify-content-center">
-                    {/* Plan Gratis */}
                     <div className="col-12 col-sm-8 col-md-6 col-lg-4">
                         <div className="single-price-plan">
                             <div className="title">
@@ -40,7 +39,7 @@ const PricingSection = () => {
                         </div>
                     </div>
                     {/* Plan Premium */}
-                    <div className="col-12 col-sm-8 col-md-6 col-lg-4">
+                    <div className="col-12 col-sm-8 col-md-6 col-lg-4 sub-plan">
                         <div className="single-price-plan active">
                             <div className="side-shape"></div>
                             <div className="title">
@@ -49,20 +48,17 @@ const PricingSection = () => {
                                 <div className="line"></div>
                             </div>
                             <div className="price">
-                                <h4>$1.99</h4>
+                                <h4>$0.99</h4>
                             </div>
                             <div className="features">
-                                <p>- Duración: 2 meses</p>
+                                <p>- Duración: 1 mes</p>
                                 <p>- Recetas exclusivas</p>
                                 <p>- Descuentos en kits</p>
                                 <p>- Videos tutoriales de recetas</p>
                             </div>
                             <div className="button">
-                                <a className="btn btn-warning premium-btn" href="#">
-                                    Empezar ahora
-                                </a>
+                                <AutoSubscription />
                             </div>
-                            <AutoSubscription />
                         </div>
                     </div>
                 </div>

@@ -43,7 +43,7 @@ const Login = () => {
         try {
           const googleToken = response.credential;
       
-          const { data } = await axios.post('http://localhost:3000/api/users/auth/google', {
+          const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/users/auth/google`, {
             token: googleToken,
           });
           
