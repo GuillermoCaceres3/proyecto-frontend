@@ -1,6 +1,7 @@
 import React from 'react';
 
 import './PricingSection.css';
+import AutoSubscription from '../AutoSubscription/AutoSubscription';
 
 const PricingSection = () => {
     return (
@@ -61,6 +62,7 @@ const PricingSection = () => {
                                     Empezar ahora
                                 </a>
                             </div>
+                            <AutoSubscription />
                         </div>
                     </div>
                 </div>
