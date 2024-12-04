@@ -48,12 +48,12 @@ const TagsSearch = () => {
             <div className="results-grid">
                 {relatedRecipes.length > 0 ? (
                     relatedRecipes.map((recipe) => (
+                        console.log(recipe.photos[0]),
                         <div key={recipe.id} className="recipe-card">
                             <img
                                 className="recipe-image"
-                                src={recipe.image || '/default-image.jpg'}  
-                                alt={recipe.title}
-                            />
+                                src={recipe.photos[0] ? `http://localhost:3000${(recipe.photos[0])}` : '/default-image.jpg'}
+                                />
                             <h3 className="recipe-title">{recipe.title}</h3>
                             <p className="recipe-description">{recipe.description}</p>
                             <h4>Ingredientes</h4>
