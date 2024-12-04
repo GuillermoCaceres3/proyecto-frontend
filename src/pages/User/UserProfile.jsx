@@ -119,7 +119,7 @@ const UserProfile = () => {
             <nav className="main-breadcrumb" aria-label="breadcrumb">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item">
-                        <a href="logged-index.html" className="text-decoration-none" style={{ color: "rgb(72, 41, 23)" }}>
+                        <a href="/" className="text-decoration-none" style={{ color: "rgb(72, 41, 23)" }}>
                             <span>Inicio</span>
                         </a>
                     </li>

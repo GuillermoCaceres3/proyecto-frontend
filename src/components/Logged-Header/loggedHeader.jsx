@@ -86,7 +86,7 @@ function LoggedHeader(){
             Agregar receta
           </a>
           {user && (
-            <a href="user.html" className="profile-link">
+            <a href="/profile" className="profile-link">
               <img
                 src={user.photo} 
                 alt={user.username}
