@@ -56,22 +56,8 @@ function LoggedHeader(){
       </button>
       <div className="collapse navbar-collapse" id="navcol-3">
         <ul className="navbar-nav mx-auto">
-          <li className="nav-item dropdown">
-            <a
-              className="nav-link dropdown-toggle recetas-link"
-              aria-expanded="false"
-              data-bs-toggle="dropdown"
-              href="#"
-            >
-              Recetas
-            </a>
-            <div className="dropdown-menu">
-              <a className="dropdown-item" href="#">Desayuno</a>
-              <a className="dropdown-item" href="#">Almuerzo</a>
-              <a className="dropdown-item" href="#">Cena</a>
-              <a className="dropdown-item" href="#">Aperitivos</a>
-              <a className="dropdown-item" href="#">Postres</a>
-            </div>
+        <li className="nav-item">
+            <a className="nav-link cultura-link" href="#">Recetas</a>
           </li>
           <li className="nav-item">
             <a className="nav-link popular-link" href="/popular">Popular</a>
@@ -81,22 +67,8 @@ function LoggedHeader(){
               Kits de ingredientes
             </a>
           </li>
-          <li className="nav-item dropdown">
-            <a
-              className="nav-link active dropdown-toggle cultura-link"
-              aria-expanded="false"
-              data-bs-toggle="dropdown"
-              href="#"
-            >
-              Cultura
-            </a>
-            <div className="dropdown-menu">
-              <a className="dropdown-item" href="#">Italiana</a>
-              <a className="dropdown-item" href="#">Mexicana</a>
-              <a className="dropdown-item" href="#">Japonesa</a>
-              <a className="dropdown-item" href="#">Salvadoreña</a>
-              <a className="dropdown-item" href="#">India</a>
-            </div>
+          <li className="nav-item">
+            <a className="nav-link cultura-link" href="/cultura">Culturas</a>
           </li>
           <li className="nav-item">
             <a className="nav-link dietas-link" href="/holiday">Recetas de temporada</a>

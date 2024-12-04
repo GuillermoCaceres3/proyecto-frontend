@@ -48,7 +48,7 @@ const Login = () => {
           });
           
           localStorage.setItem('token', data.token);
-          navigate("/forum");
+          navigate("/");
       
         } catch (error) {
           console.error("Error en login con Google:", error);

@@ -4,11 +4,22 @@ import Header from "../../components/Header/Header";
 import InfoBar from "../../components/InfoBar/InfoBar";
 import Footer from "../../components/Footer/Footer";
 import PopularRecipe from "../../components/PopularRecipe/PopularRecipe";
+import LoggedHeader from "../../components/Logged-Header/loggedHeader";
+import { AuthContext } from "../../routes/AuthContext";
+import { useContext } from "react";
 
-const Popular = () => {
+function Popular() {
+
+
+    const { token, isLoading } = useContext(AuthContext);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
+
     return (
         <>
-            <Header />
+      {token ? <LoggedHeader /> : <Header />}     
             <InfoBar />
             <div className="popular-section">
                 <div className="popular-container">

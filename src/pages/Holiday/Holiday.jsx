@@ -6,11 +6,21 @@ import './Holiday.css';
 
 import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
+import LoggedHeader from '../../components/Logged-Header/loggedHeader';
+import {AuthContext} from '../../routes/AuthContext';
+import { useContext } from 'react';
 
-const Holiday = () => {
+function Holiday(){
+
+    const { token, isLoading } = useContext(AuthContext);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
     return (
+        <>
         <div className='contain-holi'>
-            <Header />
+            {token ? <LoggedHeader /> : <Header />}            
             <div style={{ height: "8rem" }}></div>
             <div className="container holiday-main-container">
                 <header className="text-center text-white holiday-header py-5">
@@ -78,6 +88,8 @@ const Holiday = () => {
             </div>
             <Footer />
         </div>
+        </>
+
     );
 };
 

@@ -4,11 +4,23 @@ import CulturaCard from "../../components/CulturaCard/CulturaCard";
 import Header from "../../components/Header/Header"
 import Footer from "../../components/Footer/Footer";
 import CulturaPopular from "../../components/CulturaPopular/CulturaPopular";
+import LoggedHeader from "../../components/Logged-Header/loggedHeader";
+import { AuthContext } from "../../routes/AuthContext";
+import { useContext } from "react";
 
-const Cultura = () => {
+function Cultura() {
+
+    const { token, isLoading } = useContext(AuthContext);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
+
+
+
     return (
         <>
-            <Header />
+      {token ? <LoggedHeader /> : <Header />}     
             <CulturaCard />
             <div className="container cult">
                 <h2 className="text-center mb-4 t-popular">Recetas Populares</h2>

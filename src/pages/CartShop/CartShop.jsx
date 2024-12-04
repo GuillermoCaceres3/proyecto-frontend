@@ -4,8 +4,11 @@ import { createPayment } from '../../services/paypalService';
 
 import Header from "../../components/Header/Header.jsx";
 import "./CartShop.css"
+import LoggedHeader from "../../components/Logged-Header/loggedHeader";
+import { AuthContext } from "../../routes/AuthContext";
+import { useContext } from "react";
 
-const CartShop = () => {
+function CartShop() {
     const cartItems = [
         {
             id: 1,
@@ -95,12 +98,18 @@ const CartShop = () => {
             setError('Error al iniciar el pago. Por favor, inténtalo de nuevo.');
         }
     };
+
+    const { token, isLoading } = useContext(AuthContext);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
     
 
     return (
         <>
-            <Header />
-            <div className="cart-container">
+      {token ? <LoggedHeader /> : <Header />}     
+      <div className="cart-container">
                 <h1 className="cart-title">SazónBox Shop</h1>
                 <div className="cart-items">
                     {cartItems.map((item) => (

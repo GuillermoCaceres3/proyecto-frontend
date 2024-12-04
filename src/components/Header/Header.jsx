@@ -27,42 +27,18 @@ function Header() {
           </button>
           <div className="collapse navbar-collapse" id="navcol-3">
             <ul className="navbar-nav mx-auto">
-              <li className="nav-item dropdown">
-                <a className="nav-link dropdown-toggle" aria-expanded="false" data-bs-toggle="dropdown" href="#">
-                  Recetas
-                </a>
-                <div className="dropdown-menu">
-                  <a className="dropdown-item" href="#">Desayuno</a>
-                  <a className="dropdown-item" href="#">Almuerzo</a>
-                  <a className="dropdown-item" href="#">Cena</a>
-                  <a className="dropdown-item" href="#">Aperitivos</a>
-                  <a className="dropdown-item" href="#">Postres</a>
-                </div>
-              </li>
+            <li className="nav-item">
+            <a className="nav-link cultura-link" href="#">Recetas</a>
+          </li>
               <li className="nav-item">
                 <a className="nav-link" href="/popular">Popular</a>
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="/kits">Kits de ingredientes</a>
               </li>
-              <li className="nav-item dropdown">
-                <a
-                  className="nav-link dropdown-toggle"
-                  aria-expanded="false"
-                  data-bs-toggle="dropdown"
-                  href="cultura.html"
-                  data-bs-target="cultura.html"
-                >
-                  Cultura
-                </a>
-                <div className="dropdown-menu">
-                  <a className="dropdown-item" href="#">Italiana</a>
-                  <a className="dropdown-item" href="#">Mexicana</a>
-                  <a className="dropdown-item" href="#">Japonesa</a>
-                  <a className="dropdown-item" href="#">Salvadoreña</a>
-                  <a className="dropdown-item" href="#">India</a>
-                </div>
-              </li>
+              <li className="nav-item">
+            <a className="nav-link cultura-link" href="/cultura">Culturas</a>
+          </li>
               <li className="nav-item">
                 <a className="nav-link" href="/holiday">Recetas de temporada</a>
               </li>

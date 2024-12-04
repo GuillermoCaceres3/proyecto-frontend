@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState,useContext } from "react";
 import PostList from "../../components/PostList/PostList.jsx";
 import NewPost from "../../components/NewPostForm/NewPost.jsx";
 import "./Forum.css"
 import Header from "../../components/Header/Header.jsx"
 import LoggedHeader from "../../components/Logged-Header/loggedHeader.jsx";
+import Footer from "../../components/Footer/Footer.jsx";
+import { AuthContext } from "../../routes/AuthContext.jsx";
 
 function Foro() {
   const [posts, setPosts] = useState([]);
@@ -12,10 +14,16 @@ function Foro() {
     setPosts((prev) => [...prev, newPost]);
   };
 
+  const { token, isLoading } = useContext(AuthContext);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <>
-    <LoggedHeader />
-      <div>
+      {token ? <LoggedHeader /> : <Header />}     
+       <div>
         <section>
           <div className="main-div">
             <div className="container h-100">
@@ -63,6 +71,7 @@ function Foro() {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 }

@@ -10,13 +10,24 @@ import PricingSection from '../../components/PricingSection/PricingSection';
 import CommunityOpinions from '../../components/CommunityOpinions/CommunityOpinions';
 import CommunityFeedback from '../../components/CommunityFeedback/CommunityFeedback';
 import Footer from '../../components/Footer/Footer';
+import { AuthContext } from '../../routes/AuthContext';
+import { useContext } from 'react';
+import LoggedHeader from '../../components/Logged-Header/loggedHeader';
 
 import './Home.css';
 
-const Home = () => (
+function Home() {
+
+  const { token, isLoading } = useContext(AuthContext);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+return(
+<>
   <div>
-    <Header />
-    <div style={{ height: "70px" }}></div>
+  {token ? <LoggedHeader /> : <Header />}     
+  <div style={{ height: "70px" }}></div>
     <ControlledCarousel />
     <GalleryCenteredGrid />
     <div className='home-recepies-div'>
@@ -31,6 +42,8 @@ const Home = () => (
     <CommunityFeedback />
     <Footer />
   </div >
+  </>
 );
+};
 
 export default Home;

@@ -9,10 +9,20 @@ import KitsSteps from '../../components/KitsSteps/KitsSteps';
 import KitsProducts from '../../components/KitsProducts/KitsProducts';
 import PyR from '../../components/PyR/PyR';
 import StatsSection from '../../components/StatsSection/StatsSection'
-const KitsPage = () => {
+import LoggedHeader from "../../components/Logged-Header/loggedHeader";
+import { AuthContext } from "../../routes/AuthContext";
+import { useContext } from "react";
+
+function KitsPage() {
+    const { token, isLoading } = useContext(AuthContext);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
+
     return (
         <>
-            <Header />
+      {token ? <LoggedHeader /> : <Header />}     
             <InfoBar />
             <KitBanner />
             <div className="container py-4 py-xl-5">
