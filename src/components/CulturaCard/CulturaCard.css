@@ -1,0 +1,55 @@
+.cultura-container {
+    margin-top: 80px;
+    background-color: #fffaf2;
+    padding: 40px;
+}
+
+.cultura-title {
+    color: #5f0300;
+    font-family: 'Arbutus Slab', serif;
+}
+
+.parrafo-cultura {
+    font-size: 1.2rem;
+    color: #663A21;
+    font-family: 'Arbutus Slab', serif;
+}
+
+.cards-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    margin: 1rem;
+}
+
+.card-body {
+    padding: 0%;
+}
+
+.card-img {
+    height: 230px;
+    object-fit: cover;
+    padding-bottom: 20px;
+}
+
+.card-title-cultura {
+    color: #663A21 !important;
+    font-family: 'Arbutus Slab' !important;
+}
+
+.card-text-cultura {
+    margin: 1rem 0rem;
+    color: #663A21;
+    font-size: 16px;
+}
+
+.btn-cultura {
+    border-radius: 20px !important;
+    padding: 8px 12px;
+    font-size: 15px;
+    background-color: #FFD3BA;
+    color: #391b09;
+    border: none;
+    font-family: 'Arbutus Slab' !important;
+}

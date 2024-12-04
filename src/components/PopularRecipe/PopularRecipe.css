@@ -1,0 +1,97 @@
+.recipe-row {
+    margin: 0rem 2rem;
+}
+
+.photos {
+    margin: 0;
+    padding: 0;
+}
+
+.item {
+    position: relative;
+    margin-top: 0%;
+}
+
+.img-fluid {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.item:hover .overlay,
+.position-relative:hover .overlay {
+    opacity: 1;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    text-align: center;
+    padding: 10px;
+    color: #fff;
+    border-radius: 8px;
+}
+.ing-p{
+    font-family: "Arbutus Slab", serif;
+        color: #480402;
+}
+.list-i{
+    list-style-type: disc;
+}
+.badge {
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background-color: #58372be3 !important;
+    color: #fff;
+}
+
+.descriptions {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin: 0%;
+}
+
+.description {
+    display: none;
+    background-color: #f9f9f9;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.description:target {
+    display: block;
+}
+
+.description h4 {
+    font-family: "Arbutus Slab", serif;
+    color: #480402;
+    margin-bottom: 10px;
+}
+
+.description ul,
+.description ol {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.description a.close {
+    display: flex;
+    margin-top: 16px;
+    color: #007bff;
+    text-decoration: none;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.description a.close:hover {
+    text-decoration: underline;
+}

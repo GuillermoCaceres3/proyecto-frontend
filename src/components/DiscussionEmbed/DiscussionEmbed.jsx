@@ -1,4 +1,4 @@
-import { DiscussionEmbed } from 'disqus-react';
+/*import { DiscussionEmbed } from 'disqus-react';
 
 const DiscussionEmbedDisqus = () => {
     <DiscussionEmbed
@@ -14,4 +14,4 @@ const DiscussionEmbedDisqus = () => {
     />
 }
 
-export default DiscussionEmbedDisqus;
+export default DiscussionEmbedDisqus;*/

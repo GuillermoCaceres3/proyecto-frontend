@@ -1,0 +1,84 @@
+.popular-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-top: 11rem;
+    padding-left: 20px;
+    padding-right: 20px;
+    height: auto;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.popular-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.popular-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.popular-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.popular-title {
+    color: #480402;
+    font-family: 'Arbutus Slab', serif;
+    font-size: 2.5rem;
+    margin: 5%;
+}
+
+.popular-recipe-t {
+    color: #663221;
+    font-family: 'Arbutus Slab', serif;
+}
+
+.pr-p {
+    font-size: 1.2rem;
+    color: rgb(34, 24, 18);
+}
+
+.bs-icon.bs-icon-rounded {
+    border-radius: .5rem;
+}
+
+.op-c {
+    margin: 0rem 2rem;
+}
+
+.community-title {
+    font-family: 'Arbutus Slab',
+        serif;
+    color: #480402;
+    font-size: 30px !important;
+}
+
+.op-p {
+    margin: 0% !important;
+}
+.opinion-p{
+    color: rgb(102, 58, 33);
+}
+.bi-people-fill{
+    color: #663221!important;
+    font-size: 1.2rem!important;
+}
+.div-op{
+    margin-bottom: 3rem;
+}

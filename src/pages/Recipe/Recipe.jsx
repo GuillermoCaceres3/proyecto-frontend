@@ -1,4 +1,4 @@
-import React from 'react';
+/*import React from 'react';
 
 import RecipesCard from '../../components/RecipesCard/RecipesCard';
 import DiscussionEmbedDisqus from '../../components/DiscussionEmbed/DiscussionEmbed';
@@ -37,3 +37,4 @@ const Recipe = () => {
 
 export default Recipe;
 
+*/
