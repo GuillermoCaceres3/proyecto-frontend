@@ -1,0 +1,30 @@
+.footer {
+    background-color: #FFB286;
+}
+
+.footer-link {
+    color: #663221;
+
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-link:hover {
+    color: #f4a261;
+}
+
+.social-icon {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.social-icon:hover {
+    color: #f4a261;
+}
+
+.footer-text {
+    color: white;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}

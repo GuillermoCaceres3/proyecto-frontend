@@ -21,9 +21,9 @@ const GalleryCenteredGrid = () => {
     };
     
     return(
-    <div className="search-gallery-centered-grid">
-        <div className="container d-flex flex-column align-items-center py-4 py-xl-5">
-            <div className="row mb-5">
+        <div className="search-gallery-centered-grid" style={{ paddingTop: "2rem" }}>
+        <div className="container d-flex flex-column align-items-center py-4 py-xl-5 container-index">
+            <div className="row">
                 <div className="text-center mx-auto">
                     <h2 className="search-title">Encuentra tus recetas favoritas</h2>
                     <p className="search-description">

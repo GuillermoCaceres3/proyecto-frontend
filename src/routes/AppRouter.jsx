@@ -18,6 +18,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import { useContext } from "react";
 import { AuthContext } from "./AuthContext";
 
+
 export default function AppRouter() {
 
 
@@ -25,6 +26,27 @@ export default function AppRouter() {
   if (isLoading) return <div>Loading...</div>;
 
   return (
+<<<<<<< HEAD
+    <GoogleOAuthProvider clientId="456436810257-6t3nlnbqi1n1br8bcdpenknk0n9b9ubh.apps.googleusercontent.com">
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/holiday" element={<Holiday />} />
+          <Route path="/cultura" element={<Cultura />} />
+          <Route path="/kits" element={<KitsPage />} />
+          <Route path="/profile" element={<UserProfile />} />
+          <Route path="/shop-cart" element={<CartShop />}/>
+          <Route path="/forum" element={<Foro />} />
+          <Route path="/recipe-form" element={<SubmitRecipe />} />
+          <Route path="/paypalPrueba" element={<AutoSubscription />} />
+          <Route path="/recetas/:tag" element={<TagsSearch />} />
+          <Route path="/popular" element={<Popular />}/>
+        </Routes>
+      </Router>
+    </GoogleOAuthProvider>
+=======
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
     <Router>
       <Routes>
@@ -57,5 +79,6 @@ export default function AppRouter() {
       </Routes>
     </Router>
   </GoogleOAuthProvider>
+>>>>>>> refs/remotes/origin/main
   );
 }

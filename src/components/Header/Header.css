@@ -1,121 +1,126 @@
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1030;
-    background-color: white;
-    box-shadow: 0px 2px 5px rgba(167, 165, 165, 0.1);
-    border-bottom: 1px solid #ddd;
-    padding: 10px 0px;
-    font-family: 'Arial', sans-serif;
-    font-size: 16px;
-  }
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1030;
+  background-color: white;
+  box-shadow: 0px 2px 5px rgba(167, 165, 165, 0.1);
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0px;
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+}
 
-  
-  .container {
-    max-width: 100%;
-  }
-  
-  .navbar .nav-link {
-    color: #65381c;
-    margin: 0 15px;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  
-  .navbar .nav-link:hover {
-    color: #ff7034;
-  }
-  
-  .navbar-brand {
-    display: flex;
-    align-items: center;
-    color: #65381c;
-    font-weight: bold;
-    text-decoration: none;
-    font-size: 20px;
-    flex-direction: row;
-    gap: 5px;
-  }
-  
-  .logo-img {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 135px;
-    margin-left: 15px;
-  }
-  
-  .brand-text {
-    letter-spacing: normal;
-    margin-left: 10px;
-    color: #65381c;
-    font-size: 18px;
-  }
-  
-  .navbar-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    flex-wrap: nowrap;
-  }
-  
-  .dropdown-menu {
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .dropdown-item {
-    color: #65381c;
-    font-weight: 500;
-  }
-  
-  .dropdown-item:hover {
-    background-color: #ff7034;
-    color: white;
-  }
-  
-  .btn-primary {
-    background-color: #ff7034;
-    border: none;
-    padding: 8px 15px;
-    font-weight: bold;
-    border-radius: 20px;
-    color: white;
-  }
-  
-  .btn-primary:hover {
-    background-color: #e0622d;
-  }
-  
-  .login-div {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-left: auto;
-    margin-right: 20px;
-  }
-  
-  .login-link {
-    color: #65381c;
-    margin-right: 15px;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  
-  .login-link:hover {
-    color: #ff7034;
-  }
-  
-  .navbar-nav .nav-link {
-    white-space: nowrap;
-    margin: 0 5px;
-  }
-  
+.container {
+  max-width: 100%;
+}
+.nav-link{
+    font-size: 15px;
+}
+.navbar .nav-link {
+  color: #65381c;
+  margin: 0 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
 
- 
+.navbar .nav-link:hover {
+  color: #ff7034;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: #65381c;
+  text-decoration: none;
+  font-size: 20px;
+  flex-direction: row;
+}
+
+.logo-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 145px;
+}
+
+.bs-icon-sm {
+  --bs-icon-size: 1rem;
+}
+
+.brand-text {
+  letter-spacing: normal;
+  margin-left: 10px;
+  color: #65381c;
+  font-size: 18px;
+}
+
+.navbar-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: nowrap;
+}
+
+.dropdown-menu {
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+  color: #65381c;
+  font-weight: 500;
+}
+
+.dropdown-item:hover {
+  background-color: #ff7034;
+  color: white;
+}
+
+.btn-primary {
+  border-radius: 15px;
+  color: var(--bs-body-bg);
+  background: var(--bs-secondary);
+  border-color: var(--bs-secondary);
+}
+
+.btn-primary:hover {
+  background-color: #e0622d;
+}
+
+.login-div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.login-link {
+  color: #65381c;
+  margin-right: 15px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link-i {
+  color: #65381c!important;
+  margin-right: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+
+.login-link:hover {
+  color: #cd5d35;
+}
+
+.navbar-nav .nav-link {
+  white-space: nowrap;
+  margin: 0 5px;
+}

@@ -7,6 +7,15 @@ function Header() {
     <>
       <nav className="navbar navbar-expand-md bg-body py-3" >
         <div className="container">
+<<<<<<< HEAD
+          <a className="navbar-brand d-flex align-items-center" href="#">
+            <span className="d-flex justify-content-center align-items-center bs-icon-sm bs-icon-rounded bs-icon-semi-white me-2 bs-icon">
+              <img
+                src={SazonLogo}
+                className="logo-img"
+                alt="SazónBox Logo"
+              />
+=======
           <a className="navbar-brand d-flex align-items-center">
             <span className="d-flex justify-content-center align-items-center bs-icon-sm bs-icon-rounded bs-icon-semi-white me-2 bs-icon">
             <a href="/">
@@ -16,6 +25,7 @@ function Header() {
                   alt="SazónBox Logo"
                 />
               </a>
+>>>>>>> refs/remotes/origin/main
             </span>
             <span className="brand-text">SazónBox</span>
           </a>
@@ -66,15 +76,24 @@ function Header() {
                 </div>
               </li>
               <li className="nav-item">
+<<<<<<< HEAD
+                <a className="nav-link" href="/holiday">Celebraciones</a>
+=======
                 <a className="nav-link" href="/holiday">Recetas de temporada</a>
+>>>>>>> refs/remotes/origin/main
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="/forum">Foro</a>
               </li>
             </ul>
             <div className="login-div">
+<<<<<<< HEAD
+              <a href="login.html" className="login-link-i">Iniciar Sesión</a>
+              <a className="btn btn-primary" role="button" href="signup.html">
+=======
               <a href="/login" className="login-link">Iniciar Sesión</a>
               <a className="btn btn-primary" role="button" href="/register">
+>>>>>>> refs/remotes/origin/main
                 Registrarse
               </a>
             </div>
