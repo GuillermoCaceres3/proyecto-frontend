@@ -24,10 +24,6 @@ function ControlledCarousel() {
     container.addEventListener("scroll", handleScroll);
     return () => container.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    console.log(scrollPosition);
-  }, [scrollPosition]);  
   
   return (
     <Carousel

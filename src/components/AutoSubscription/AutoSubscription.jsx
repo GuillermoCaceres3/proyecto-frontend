@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { Button, Container, Alert } from 'react-bootstrap';
+import { createSubscription } from '../../services/paypalService';
 
 const AutoSubscription = () => {
   const [error, setError] = useState(null);
@@ -8,11 +8,18 @@ const AutoSubscription = () => {
   const handleSubscription = async () => {
     setError(null);
     try {
-      const response = await axios.post(`${process.env.API_URL}/paypal/create-subscription`);
-      const { approvalUrl } = response.data;
+      const subscriptionData = { email_address: "customer@example.com" };
+      const result = await createSubscription(subscriptionData);
 
-      window.location.href = approvalUrl;
-    } catch (error) {
+      const approvalUrl = result.data?.approvalUrl;
+
+      if (approvalUrl) {
+        window.location.href = approvalUrl;
+      } else {
+        throw new Error('Approval URL not found.');
+      }
+    } catch (err) {
+      console.error(err); 
       setError('Error al iniciar la suscripción. Por favor, inténtalo de nuevo.');
     }
   };
