@@ -7,8 +7,8 @@ const RecipeForm = () => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [ingredients, setIngredients] = useState([{ name: '', quantity: '', unit: '' }]);
-  const [steps, setSteps] = useState([{ stepNumber: 1, instruction: '' }]);
-  const [tags, setTags] = useState([]);
+  const [steps, setSteps] = useState([{ stepNumber: '', instruction: '' }]);
+  const [tags, setTags] = useState('');
   const [prepTime, setPrepTime] = useState('');
   const [cookTime, setCookTime] = useState('');
   const [servings, setServings] = useState('');
@@ -32,7 +32,8 @@ const RecipeForm = () => {
     formData.append('servings', servings);
     formData.append('tags', tags);
   
-    formData.append('tags', JSON.stringify(tags));  
+    const tagArray = tags.split(',').map(tag => tag.trim());
+    formData.append('tags', JSON.stringify(tagArray));  
   
     ingredients.forEach((ingredient, index) => {
       formData.append(`ingredients[${index}][name]`, ingredient.name);
@@ -49,13 +50,12 @@ const RecipeForm = () => {
       formData.append('photos', file);
     });
   
+    for (let [key, value] of formData.entries()) {
+      console.log(key + ": " + value);
+    }
   
     try {
       const token = localStorage.getItem('token');
-      if (!token) {
-        setErrors(['Token de autenticación no encontrado. Por favor, inicie sesión.']);
-        return;
-      }
       const response = await axios.post(
         `${import.meta.env.VITE_API_URL}/recipes`,
         formData,
@@ -72,12 +72,12 @@ const RecipeForm = () => {
         setDescription('');
         setIngredients([{ name: '', quantity: '', unit: '' }]);
         setSteps([{ stepNumber: '', instruction: '' }]);
-        setTags('');
+        setTags([]);  
         setPrepTime('');
         setCookTime('');
         setServings('');
         setPhotos([]);
-        setErrors([]); 
+        setErrors([]);
       }
     } catch (error) {
       if (error.response) {
@@ -106,11 +106,11 @@ const RecipeForm = () => {
     });
 
     steps.forEach((step, index) => {
-      if (!step.stepNumber) newErrors.push(`Paso #${index + 1}: Número de paso no puede estar vacío.`);
+      if (!step.stepNumber.trim()) newErrors.push(`Paso #${index + 1}: Número de paso no puede estar vacío.`);
       if (!step.instruction.trim()) newErrors.push(`Paso #${index + 1}: Instrucción no puede estar vacía.`);
     });
 
-    if (!photos || photos.length === 0) newErrors.push('Debe incluir al menos una foto.');
+    if (photos.length === 0) newErrors.push('Debe incluir al menos una foto.');
 
     return newErrors;
   };
@@ -124,7 +124,7 @@ const RecipeForm = () => {
   };
 
   return (
-    <div className="form-div">
+    <div className="form-div" style={{ marginTop: '1rem', marginBottom: '2rem' }}>
       <h2>Agregar nueva receta</h2>
       <Form className="recipe-form" onSubmit={handleSubmit}>
         {errors.length > 0 && (
@@ -276,8 +276,8 @@ const RecipeForm = () => {
           <Form.Label>Etiquetas (separadas por comas):</Form.Label>
           <Form.Control
             type="text"
-            value={tags.join(', ')}
-            onChange={(e) => setTags(e.target.value.split(',').map(tag => tag.trim()))}
+            value={tags}
+            onChange={(e) => setTags(e.target.value)}
           />
         </Form.Group>
 
@@ -288,4 +288,3 @@ const RecipeForm = () => {
 };
 
 export default RecipeForm;
-
