@@ -17,6 +17,7 @@ const UserProfile = () => {
                 const userData = await axios.get("http://localhost:3000/api/users/me", {
                     headers: { Authorization: `Bearer ${token}` },
                   });
+                  console.log("User data: ", userData.data); // Verifica si los datos están llegando correctamente
                 setUser(userData.data);
 
                 const myRecipesData = await axios.get("http://localhost:3000/api/recipes/my-recipes",{
@@ -148,19 +149,19 @@ const UserProfile = () => {
                 <div className="col-md-8">
     <div className="card mb-3">
         <div className="card-body">
-            <div className="row">
+            <div className="row user-a">
                 <div className="col-sm-3 title">Username:</div>
-                <div className="col-sm-9 description">{user.username}</div>
+                <div className="profile-description">{user.username}</div>
             </div>
             <hr />
             <div className="row">
                 <div className="col-sm-3 title">Email:</div>
-                <div className="col-sm-9 description">{user.email}</div>
+                <div className="profile-description">{user.email}</div>
             </div>
             <hr />
             <div className="row">
-                <div className="col-sm-3 title">Tipo de plan:</div>
-                <div className="col-sm-9 description">{user.userType}</div>
+                <div className="col-sm-3 title">Tipo de plan:</div>,
+                <div className="profile-description">{user.userType}</div>
             </div>
         </div>
     </div>
