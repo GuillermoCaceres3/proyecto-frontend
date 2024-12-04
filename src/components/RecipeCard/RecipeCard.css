@@ -1,6 +1,12 @@
+.card {
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: white;
+    padding: 0;
+}
+
 .recipe-card {
     position: relative;
-    margin: 1rem 0;
 }
 
 .recipe-image {

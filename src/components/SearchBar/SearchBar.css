@@ -5,7 +5,9 @@
 .container {
     max-width: 100%;
 }
-
+.container-index{
+        padding-top: 25px!important;
+}
 .row {
     margin-bottom: 1.5rem;
 }
@@ -47,6 +49,7 @@ input[type="search"] {
 }
 
 .btn {
+    margin: 10px;
     border-radius: 10px;
     border-width: 1px;
 }
@@ -78,4 +81,10 @@ input[type="search"] {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+}
+.search-description{
+    font-size: 1rem;
+}
+.search-form i{
+    margin: 10px;
 }

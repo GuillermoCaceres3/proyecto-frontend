@@ -1,0 +1,40 @@
+.contain-holi {
+    background-image: url('src/assets/img/a (2).png');
+    background-size: contain;
+}
+
+.holiday-card-title {
+    font-family: 'Arbutus Slab', serif;
+    color: darkred;
+    margin: 1.5rem 0rem;
+}
+
+.holiday-card-text {
+    color: #241515;
+    margin: 1.5rem 0rem;
+    font-size: 1.2rem;
+}
+
+.holiday-btn {
+    background-color: #f5c0c0;
+    font-family: 'Arbutus Slab', serif;
+    color: #241515;
+}
+
+.holiday-btn:hover {
+    background-color: #f5d4c0;
+    font-family: 'Arbutus Slab', serif;
+    color: #241515;
+}
+
+.holiday-card-btn {
+    background-color: #b13b3b;
+    font-family: 'Arbutus Slab', serif;
+    color: #ffffff;
+}
+
+.holiday-card-btn:hover {
+    background-color: #cf6843;
+    font-family: 'Arbutus Slab', serif;
+    color: #ffffff;
+}

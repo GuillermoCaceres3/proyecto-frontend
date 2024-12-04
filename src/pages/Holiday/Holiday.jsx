@@ -9,7 +9,7 @@ import Footer from '../../components/Footer/Footer'
 
 const Holiday = () => {
     return (
-        <div>
+        <div className='contain-holi'>
             <Header />
             <div style={{ height: "8rem" }}></div>
             <div className="container holiday-main-container">
@@ -18,7 +18,7 @@ const Holiday = () => {
                     <p className="lead holiday-subtitle" style={{ color: "var(--bs-body-bg)" }}>
                         Comparte la magia de la Navidad con estas deliciosas recetas.
                     </p>
-                    <a className="btn btn-danger holiday-btn" role="button" href="#holiday-recipes">
+                    <a className="btn holiday-btn" role="button" href="#holiday-recipes">
                         Descubre más
                     </a>
                 </header>
@@ -64,9 +64,9 @@ const Holiday = () => {
                                         alt={recipe.title}
                                     />
                                     <div className="card-body">
-                                        <h5 className="card-title holiday-card-title">{recipe.title}</h5>
-                                        <p className="card-text holiday-card-text">{recipe.text}</p>
-                                        <a className="btn btn-danger holiday-card-btn" role="button" href="#">
+                                        <h5 className="holiday-card-title">{recipe.title}</h5>
+                                        <p className="holiday-card-text">{recipe.text}</p>
+                                        <a className="btn holiday-card-btn" role="button" href="#">
                                             Ver receta
                                         </a>
                                     </div>

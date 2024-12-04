@@ -27,10 +27,9 @@ export default function AppRouter() {
           <Route path="/cultura" element={<Cultura />} />
           <Route path="/kits" element={<KitsPage />} />
           <Route path="/profile" element={<UserProfile />} />
-          <Route path="/shop" element={<CartShop />}/>
+          <Route path="/shop-cart" element={<CartShop />}/>
           <Route path="/forum" element={<Foro />} />
           <Route path="/recipe-form" element={<SubmitRecipe />} />
-          <Route path="/shop-cart" element={<CartShop />} />
           <Route path="/paypalPrueba" element={<AutoSubscription />} />
           <Route path="/recetas/:tag" element={<TagsSearch />} />
           <Route path="/popular" element={<Popular />}/>

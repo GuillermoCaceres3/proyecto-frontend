@@ -2,30 +2,46 @@
     position: relative;
     color: white;
     font-family: 'Arbutus Slab', serif;
+        border-radius: 20px!important;
 }
 
 .hero-image {
     width: 100%;
     display: block;
+        border-radius: 20px!important;
 }
 
 .hero-content {
     position: absolute;
     top: 50%;
-    left: 10%;
     transform: translateY(-50%);
+        border-radius: 20px!important;
 }
 
 .hero-title {
     font-size: 2.5rem;
     margin-bottom: 1rem;
+    color: #ffff;
+    letter-spacing: 1px;
 }
 
 .hero-description {
     font-size: 1.25rem;
     margin-bottom: 1.5rem;
+    color: #ffff;
 }
 
 .explore-button {
-    background: var(--bs-primary-bg-subtle) !important;
+background-color: #FFE9DC;
+color: #663A21;
+border: none;
+}
+
+.hero-image:hover {
+    transform: scale(1.10);
+}
+
+.hero-image {
+    transition: all ease .3s;
+            border-radius: 20px !important;
 }

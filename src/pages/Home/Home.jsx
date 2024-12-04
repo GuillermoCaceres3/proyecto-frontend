@@ -20,15 +20,17 @@ const Home = () => (
     <ControlledCarousel />
     <GalleryCenteredGrid />
     <div className='home-recepies-div'>
-      <HeroSection />
-      <RecipesGrid />
+      <div className="container" style={{ width: "80%" }}>
+        <HeroSection />
+        <RecipesGrid />
+      </div>
     </div>
     <KitsComponent />
     <PricingSection />
     {/*<CommunityOpinions />*/}
     <CommunityFeedback />
     <Footer />
-  </div>
+  </div >
 );
 
 export default Home;

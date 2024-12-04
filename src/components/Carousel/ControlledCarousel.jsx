@@ -31,6 +31,20 @@ function ControlledCarousel() {
       onSelect={handleSelect} >
       <Carousel.Item>
         <ExampleCarouselImage
+          src="src/assets/img/kaboompics_croissants-puff-pastry-powdered-sugar-and-raspberries-13041.jpg"
+          alt="Descubre la magia de hornear"
+          style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
+        />
+        <Carousel.Caption className="custom-caption">
+          <h3>Descubre la magia de hornear</h3>
+          <p>Recetas fáciles y deliciosas que harán que tu cocina se llene de sabor y dulzura</p>
+          <Button className="me-2" href="/recepie" size="lg" variant="primary">
+            Explorar recetas
+          </Button>
+        </Carousel.Caption>
+      </Carousel.Item>
+      <Carousel.Item>
+        <ExampleCarouselImage
           src="src/assets/img/kaboompics_honey-and-spices-on-kitchen-cabinet-30743.jpg"
           alt="Transforma tu cocina con SazónBox"
           style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
@@ -42,20 +56,6 @@ function ControlledCarousel() {
           </p>
           <Button className="me-2" href="/recepie" size="lg" variant="primary">
             Comprar Kit
-          </Button>
-        </Carousel.Caption>
-      </Carousel.Item>
-      <Carousel.Item>
-        <ExampleCarouselImage
-          src="src/assets/img/kaboompics_croissants-puff-pastry-powdered-sugar-and-raspberries-13041.jpg"
-          alt="Descubre la magia de hornear"
-          style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
-        />
-        <Carousel.Caption className="custom-caption">
-          <h3>Descubre la magia de hornear</h3>
-          <p>Recetas fáciles y deliciosas que harán que tu cocina se llene de sabor y dulzura</p>
-          <Button className="me-2" href="/recepie" size="lg" variant="primary">
-            Explorar recetas
           </Button>
         </Carousel.Caption>
       </Carousel.Item>
