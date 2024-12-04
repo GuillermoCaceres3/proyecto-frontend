@@ -8,11 +8,7 @@
 .hero-image {
     width: 100%;
     display: block;
-<<<<<<< HEAD
         border-radius: 20px!important;
-=======
-    border-radius: 2rem;
->>>>>>> refs/remotes/origin/main
 }
 
 .hero-content {
@@ -45,8 +41,4 @@ border: none;
 
 .hero-image {
     transition: all ease .3s;
-            border-radius: 20px !important;
-=======
-    color: white;
->>>>>>> refs/remotes/origin/main
-}
+            border-radius: 20px !important;}
