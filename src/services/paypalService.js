@@ -11,3 +11,13 @@ export const createSubscription = async (subscriptionData) => {
         throw error;
     }
 };
+
+export const createPayment = async (paymentData) => {
+    try {
+        const response = await axios.post(`${API_URL}/paypal/create-order`, paymentData);
+        return response.data;
+    } catch (error) {
+        console.error('Error creating subscription:', error.message);
+        throw error;
+    }
+};

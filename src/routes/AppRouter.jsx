@@ -54,7 +54,6 @@ export default function AppRouter() {
       <Route element={<ProtectedRoute canActive={!!token} redirectPath="/login" />}>
         <Route path="/paypal-prueba" element={<AutoSubscription />} />
       </Route>
-      
       </Routes>
     </Router>
   </GoogleOAuthProvider>

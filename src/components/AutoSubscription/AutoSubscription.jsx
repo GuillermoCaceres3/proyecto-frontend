@@ -19,19 +19,18 @@ const AutoSubscription = () => {
         throw new Error('Approval URL not found.');
       }
     } catch (err) {
-      console.error(err); 
+      console.error(err);
       setError('Error al iniciar la suscripción. Por favor, inténtalo de nuevo.');
     }
   };
 
   return (
-    <Container className="text-center mt-5">
-      <h1>Suscríbete a SazonBox</h1>
+    <>
       {error && <Alert variant="danger">{error}</Alert>}
-      <Button variant="primary" size="lg" onClick={handleSubscription}>
+      <Button onClick={handleSubscription}>
         Suscribirse Ahora
       </Button>
-    </Container>
+    </>
   );
 };
 
