@@ -12,7 +12,7 @@ function LoggedHeader(){
     async function fetchUserData() {
       try {
         const token = localStorage.getItem("token"); 
-        const response = await axios.get("http://localhost:3000/api/users/me", {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/users/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser(response.data);

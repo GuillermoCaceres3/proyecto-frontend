@@ -14,18 +14,17 @@ const UserProfile = () => {
         const fetchData = async () => {
             try {
                 const token = localStorage.getItem("token"); 
-                const userData = await axios.get("http://localhost:3000/api/users/me", {
+                const userData = await axios.get(`${import.meta.env.VITE_API_URL}/users/me`, {
                     headers: { Authorization: `Bearer ${token}` },
                   });
-                  console.log("User data: ", userData.data); // Verifica si los datos están llegando correctamente
                 setUser(userData.data);
 
-                const myRecipesData = await axios.get("http://localhost:3000/api/recipes/my-recipes",{
+                const myRecipesData = await axios.get(`${import.meta.env.VITE_API_URL}/recipes/my-recipes`,{
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setMyRecipes(myRecipesData.data);
 
-                const recipesData = await axios.get("http://localhost:3000/api/recipes",{
+                const recipesData = await axios.get(`${import.meta.env.VITE_API_URL}/recipes`,{
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setRecipes(recipesData.data);
@@ -42,7 +41,7 @@ const UserProfile = () => {
     const handleDeleteRecipe = async (recipeId) => {
         try {
             const token = localStorage.getItem("token");
-            await axios.delete(`http://localhost:3000/api/recipes/${recipeId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/recipes/${recipeId}`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
     
@@ -75,7 +74,7 @@ const UserProfile = () => {
             }
     
             const response = await axios.delete(
-                "http://localhost:3000/api/users/favorites", 
+                `${import.meta.env.VITE_API_URL}/users/favorites`, 
                 {
                     headers: { Authorization: `Bearer ${token}` },
                     data: { recipeId }, 

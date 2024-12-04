@@ -18,7 +18,6 @@ const CommunityOpinions = () => {
                             alt="Dried fruits on a table"
                         />
                     </div>
-                    {/* Opiniones de usuario */}
                 </div>
             </div>
         </div>

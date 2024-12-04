@@ -14,19 +14,17 @@ const TagsSearch = () => {
     useEffect(() => {
         const fetchRecipes = async () => {
             const token = localStorage.getItem("token");
-            console.log("Token desde localStorage:", token);  // Verifica qué valor tiene el token
+            console.log("Token desde localStorage:", token);  
    
-            // Asegúrate de que el token esté vacío o nulo antes de enviarlo
             const headers = token && token !== "null" ? { Authorization: `Bearer ${token}` } : {};  
    
-            const response = await axios.get(`http://localhost:3000/api/recipes/tag/${tag}`, {
+            const response = await axios.get(`${import.meta.env.VITE_API_URL}/recipes/tag/${tag}`, {
                 headers: headers,
             });
 
             setRelatedRecipes(response.data);  
             setLoading(false);
         };
-   W
         fetchRecipes();
     }, [tag]);
    

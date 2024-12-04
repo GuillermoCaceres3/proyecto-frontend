@@ -19,7 +19,6 @@ const PricingSection = () => {
                     </div>
                 </div>
                 <div className="row justify-content-center">
-                    {/* Plan Gratis */}
                     <div className="col-12 col-sm-8 col-md-6 col-lg-4">
                         <div className="single-price-plan">
                             <div className="title">

@@ -54,7 +54,7 @@ const CartShop = () => {
     // Función para eliminar un artículo del carrito
     const removeItem = async (id) => {
         try {
-            await fetch(`http://localhost:3000/cart/${id}`, {
+            await fetch(`h`${import.meta.env.VITE_API_URL}/cart``, {
                 method: "DELETE",
             });
             setCartItems((items) => items.filter((item) => item.id !== id));

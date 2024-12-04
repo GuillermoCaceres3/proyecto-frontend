@@ -37,7 +37,7 @@ const Register = () => {
 
     const handleGoogleSuccess = async (response) => {
         try {
-            const { data } = await axios.post('http://localhost:3000/api/users/auth/register-google', {
+            const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/users/auth/register-google`, {
                 googleToken: response.credential,  
             });
     

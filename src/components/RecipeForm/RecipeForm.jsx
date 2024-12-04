@@ -50,15 +50,11 @@ const RecipeForm = () => {
       formData.append('photos', file);
     });
   
-    for (let [key, value] of formData.entries()) {
-      console.log(key + ": " + value);
-    }
-    console.log('Fotos enviadas:', photos);  
   
     try {
       const token = localStorage.getItem('token');
       const response = await axios.post(
-        'http://localhost:3000/api/recipes',
+        `${import.meta.env.VITE_API_URL}/recipes`,
         formData,
         {
           headers: {
@@ -69,6 +65,16 @@ const RecipeForm = () => {
       );
       if (response.status === 201) {
         alert('Receta creada con éxito');
+        setTitle('');
+        setDescription('');
+        setIngredients([{ name: '', quantity: '', unit: '' }]);
+        setSteps([{ stepNumber: '', instruction: '' }]);
+        setTags('');
+        setPrepTime('');
+        setCookTime('');
+        setServings('');
+        setPhotos([]);
+        setErrors([]); 
       }
     } catch (error) {
       if (error.response) {
