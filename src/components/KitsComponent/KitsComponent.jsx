@@ -16,17 +16,17 @@ const KitsComponent = () => {
                 <ProductCard
                     title="Especias"
                     description="Experimenta el sabor de las mejores especias frescas y molidas, perfectas para sazonar tus platillos favoritos. Desde sal, pimienta, ajo molido, entre otras."
-                    imageSrc="src/assets/img/Ideas%20para%20organizar%20las%20especias%20en%20la%20cocina%20_%20Conkansei.jpeg?h=1838ba67bf74808ba3e856988c6adb58"
+                    imageSrc="/assets/img/Ideas%20para%20organizar%20las%20especias%20en%20la%20cocina%20_%20Conkansei.jpeg?h=1838ba67bf74808ba3e856988c6adb58"
                 />
                 <ProductCard
                     title="Pastas"
                     description="Encuentra una selección de pastas y los ingredientes básicos para preparar una salsa tradicional, ideal para una comida llena de sabor."
-                    imageSrc="src/assets/img/flat-lay-uncooked-pasta-mix-wooden-box.jpg?h=a12d9d9d089cc3a6b91cfefac64cd634"
+                    imageSrc="/assets/img/flat-lay-uncooked-pasta-mix-wooden-box.jpg?h=a12d9d9d089cc3a6b91cfefac64cd634"
                 />
                 <ProductCard
                     title="Asiaticos"
                     description="Explora la cocina asiática con ingredientes clave como salsa de soja, fideos y especias auténticas. Perfecto para quienes buscan sabores intensos y exóticos en casa."
-                    imageSrc="src/assets/img/variety-defferent-many-ingredients-cooking-tasty-oriental-asian-food-top-view-with-copy-space-dark-background-toning.jpg?h=537694dc5622e7eac4a3842c1c1e6197"
+                    imageSrc="/assets/img/variety-defferent-many-ingredients-cooking-tasty-oriental-asian-food-top-view-with-copy-space-dark-background-toning.jpg?h=537694dc5622e7eac4a3842c1c1e6197"
                 />
             </div>
             <div className="row">

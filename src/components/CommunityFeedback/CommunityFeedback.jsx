@@ -35,7 +35,7 @@ const CommunityFeedback = () => (
         <div className="col image-container">
           <img
             className="community-image"
-            src="src/assets/img/kaboompics_dried-fruits-on-a-marble-table-14712.jpg?h=7ce2d954ecf1d6494f9d73fe03822696"
+            src="/assets/img/kaboompics_dried-fruits-on-a-marble-table-14712.jpg?h=7ce2d954ecf1d6494f9d73fe03822696"
             alt="Community Feedback"
           />
         </div>

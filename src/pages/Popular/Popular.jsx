@@ -25,7 +25,7 @@ function Popular() {
                 <div className="popular-container">
                     <img
                         className="popular-image"
-                        src="src/assets/img/Sin título (Sitio web).png"
+                        src="/assets/img/Sin título (Sitio web).png"
                         alt="Populares"
                     />
                     <div className="popular-overlay">

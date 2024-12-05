@@ -36,32 +36,32 @@ function Holiday(){
                     <div className="row">
                         {[
                             {
-                                img: "src/assets/img/ponche-navideno.jpg",
+                                img: "/assets/img/ponche-navideno.jpg",
                                 title: "Ponche Navideño",
                                 text: "Una bebida caliente tradicional llena de frutas y sabores festivos.",
                             },
                             {
-                                img: "src/assets/img/galletas-jengibre.jpg",
+                                img: "/assets/img/galletas-jengibre.jpg",
                                 title: "Galletas de Jengibre",
                                 text: "Las clásicas galletas navideñas con un toque especial de especias.",
                             },
                             {
-                                img: "src/assets/img/pavo-navideno.jpg",
+                                img: "/assets/img/pavo-navideno.jpg",
                                 title: "Pavo Navideño",
                                 text: "El plato principal por excelencia, jugoso y lleno de sabor.",
                             },
                             {
-                                img: "src/assets/img/ensalada-manzana.jpg",
+                                img: "/assets/img/ensalada-manzana.jpg",
                                 title: "Ensalada de Manzana",
                                 text: "Un acompañamiento dulce y refrescante para la cena navideña.",
                             },
                             {
-                                img: "src/assets/img/bunuelos-navidenos.jpg",
+                                img: "/assets/img/bunuelos-navidenos.jpg",
                                 title: "Buñuelos Navideños",
                                 text: "Crujientes y dulces, perfectos para compartir con la familia.",
                             },
                             {
-                                img: "src/assets/img/rollo-canela.jpg",
+                                img: "/assets/img/rollo-canela.jpg",
                                 title: "Rollo de Canela",
                                 text: "Un postre irresistible con un toque de canela y glaseado dulce.",
                             },

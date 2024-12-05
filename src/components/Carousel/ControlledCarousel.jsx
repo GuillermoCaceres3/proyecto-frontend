@@ -31,7 +31,7 @@ function ControlledCarousel() {
       onSelect={handleSelect} >
       <Carousel.Item>
         <ExampleCarouselImage
-          src="src/assets/img/kaboompics_croissants-puff-pastry-powdered-sugar-and-raspberries-13041.jpg"
+          src="/assets/img/kaboompics_croissants-puff-pastry-powdered-sugar-and-raspberries-13041.jpg"
           alt="Descubre la magia de hornear"
           style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
         />
@@ -45,7 +45,7 @@ function ControlledCarousel() {
       </Carousel.Item>
       <Carousel.Item>
         <ExampleCarouselImage
-          src="src/assets/img/kaboompics_honey-and-spices-on-kitchen-cabinet-30743.jpg"
+          src="/assets/img/kaboompics_honey-and-spices-on-kitchen-cabinet-30743.jpg"
           alt="Transforma tu cocina con SazónBox"
           style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
         />
@@ -61,7 +61,7 @@ function ControlledCarousel() {
       </Carousel.Item>
       <Carousel.Item>
         <ExampleCarouselImage
-          src="src/assets/img/pavo.jpg"
+          src="/assets/img/pavo.jpg"
           alt="Nutrición en cada receta"
           style={{ transform: `scale(${1 + scrollPosition / 1000})` }}
         />

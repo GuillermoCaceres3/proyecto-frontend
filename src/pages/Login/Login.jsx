@@ -69,7 +69,7 @@ const Login = () => {
                     <div className="login-header">
                     <a href="/">
                         <img
-                            src="/src/assets/img/sazonbox.svg"
+                            src="/assets/img/sazonbox.svg"
                             alt="SazónBox"
                             className="register-logo"
                         />

@@ -6,12 +6,12 @@ import './RecipesGrid.css';
 const RecipesGrid = () => (
   <div className="recipes-grid">
     <RecipeCard
-      image="src/assets/img/Diseño%20sin%20título%20(6).png"
+      image="/assets/img/Diseño%20sin%20título%20(6).png"
       title="Aprende a preparar el desayuno perfecto"
       buttonText="Ver Desayunos"
     />
     <RecipeCard
-      image="src/assets/img/Diseño%20sin%20título%20(5).png"
+      image="/assets/img/Diseño%20sin%20título%20(5).png"
       title="Recetas navideñas disponibles"
       buttonText="Descubrir especiales"
     />

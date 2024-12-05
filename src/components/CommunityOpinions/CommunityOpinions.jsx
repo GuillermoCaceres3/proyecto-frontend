@@ -14,7 +14,7 @@ const CommunityOpinions = () => {
                     <div className="col">
                         <img
                             className="image"
-                            src="src/assets/img/kaboompics_dried-fruits-on-a-marble-table-14712.jpg?h=7ce2d954ecf1d6494f9d73fe03822696"
+                            src="/assets/img/kaboompics_dried-fruits-on-a-marble-table-14712.jpg?h=7ce2d954ecf1d6494f9d73fe03822696"
                             alt="Dried fruits on a table"
                         />
                     </div>

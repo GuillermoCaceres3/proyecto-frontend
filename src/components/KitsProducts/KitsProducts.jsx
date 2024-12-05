@@ -6,37 +6,37 @@ const kits = [
         title: "Kit de frutas y vegetales",
         description: "Incluye: Manzanas, Fresas, Peras, Cebollas, Chiles, Tomates.",
         price: "$7.99",
-        image: "src/assets/img/oranges-green-red-apples.jpg",
+        image: "/assets/img/oranges-green-red-apples.jpg",
     },
     {
         title: "Kit de carnes",
         description: "Incluye: Carne de res, Carne de cerdo, Pollo, Chorizos, Salchichas, Longanizas.",
         price: "$25.00",
-        image: "src/assets/img/fresh-packaged-pork-meat-isolated-white-background.jpg",
+        image: "/assets/img/fresh-packaged-pork-meat-isolated-white-background.jpg",
     },
     {
         title: "Kit de salsas",
         description: "Incluye: Salsa de tomate, Salsa BBQ, Crema de champiñones, Salsa verde.",
         price: "$7.50",
-        image: "src/assets/img/closeup-shot-various-sauces-glass-jars.jpg",
+        image: "/assets/img/closeup-shot-various-sauces-glass-jars.jpg",
     },
     {
         title: "Kit de pastas",
         description: "Incluye: Espaguetis, Lasagna, Raviolis, Fetuccine, Rigatoni, Coditos.",
         price: "$10.75",
-        image: "src/assets/img/flat-lay-uncooked-pasta-mix-wooden-box.jpg",
+        image: "/assets/img/flat-lay-uncooked-pasta-mix-wooden-box.jpg",
     },
     {
         title: "Kit de especias",
         description: "Incluye: Sal, Pimienta, Ajo molido, Curcuma, Paprika, Canela, Nuez moscada molida.",
         price: "$6.99",
-        image: "src/assets/img/Ideas para organizar las especias en la cocina _ Conkansei.jpeg",
+        image: "/assets/img/Ideas para organizar las especias en la cocina _ Conkansei.jpeg",
     },
     {
         title: "Kit de cocina asiática",
         description: "Incluye: Tallarines, Salsa de soya, Algas noris, Cebollin, Arroz, Vinagre.",
         price: "$18.25",
-        image: "src/assets/img/variety-defferent-many-ingredients-cooking-tasty-oriental-asian-food-top-view-with-copy-space-dark-background-toning.jpg",
+        image: "/assets/img/variety-defferent-many-ingredients-cooking-tasty-oriental-asian-food-top-view-with-copy-space-dark-background-toning.jpg",
     },
 ];
 

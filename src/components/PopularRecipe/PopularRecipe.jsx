@@ -4,7 +4,7 @@ import "./PopularRecipe.css";
 const recipes = [
     {
         id: "desc1",
-        img: "src/assets/img/Seafood Pizza Delicacy.jpeg",
+        img: "/assets/img/Seafood Pizza Delicacy.jpeg",
         alt: "Receta 1",
         title: "Pizza de Mariscos",
         description:
@@ -32,7 +32,7 @@ const recipes = [
     },
     {
         id: "desc2",
-        img: "src/assets/img/kaboompics_classic-steak-with-golden-fries-and-rich-gravy-dip-grilled-tomatoes-37392.jpg",
+        img: "/assets/img/kaboompics_classic-steak-with-golden-fries-and-rich-gravy-dip-grilled-tomatoes-37392.jpg",
         alt: "Receta 2",
         title: "Steak Clásico",
         description:
@@ -57,7 +57,7 @@ const recipes = [
     },
     {
         id: "desc3",
-        img: "src/assets/img/kaboompics_gluten-free-red-bean-brownie-with-peanut-butter-4445.jpg",
+        img: "/assets/img/kaboompics_gluten-free-red-bean-brownie-with-peanut-butter-4445.jpg",
         alt: "Receta 3",
         title: "Brownie Clásico",
         description:
@@ -85,7 +85,7 @@ const recipes = [
     },
     {
         id: "desc4",
-        img: "src/assets/img/side-view-california-roll-with-crab-meat-cucumber-tobiko-caviar-ginger-soy-sauce-board.jpg",
+        img: "/assets/img/side-view-california-roll-with-crab-meat-cucumber-tobiko-caviar-ginger-soy-sauce-board.jpg",
         alt: "Receta 4",
         title: "California Roll",
         description:
@@ -113,7 +113,7 @@ const recipes = [
     },
     {
         id: "desc5",
-        img: "src/assets/img/bottom-view-penovani-khachapuri-wood-board-dark-red-table-georgian-cuisine.jpg",
+        img: "/assets/img/bottom-view-penovani-khachapuri-wood-board-dark-red-table-georgian-cuisine.jpg",
         alt: "Receta 5",
         title: "Khachapuri Penovani",
         description:
@@ -139,7 +139,7 @@ const recipes = [
     },
     {
         id: "desc6",
-        img: "src/assets/img/kaboompics_assorted-fries-with-parmesan-and-creamy-dip-37395.jpg",
+        img: "/assets/img/kaboompics_assorted-fries-with-parmesan-and-creamy-dip-37395.jpg",
         alt: "Receta 6",
         title: "Patatas Fritas con Queso",
         description:
@@ -165,7 +165,7 @@ const recipes = [
     },
     {
         id: "desc7",
-        img: "src/assets/img/kaboompics_homemade-cinnamon-rolls-17525.jpg",
+        img: "/assets/img/kaboompics_homemade-cinnamon-rolls-17525.jpg",
         alt: "Receta 7",
         title: "Rollos de Canela",
         description:
@@ -194,7 +194,7 @@ const recipes = [
     },
     {
         id: "desc8",
-        img: "src/assets/img/caesar-salad-with-croutons.jpg",
+        img: "/assets/img/caesar-salad-with-croutons.jpg",
         alt: "Receta 8",
         title: "Ensalada César",
         description:
@@ -220,7 +220,7 @@ const recipes = [
     },
     {
         id: "desc9",
-        img: "src/assets/img/kaboompics_gingerbread-man-14233.jpg",
+        img: "/assets/img/kaboompics_gingerbread-man-14233.jpg",
         alt: "Receta 9",
         title: "Galletas Navideñas",
         description:

@@ -12,7 +12,7 @@ function CartShop() {
     const cartItems = [
         {
             id: 1,
-            image: "assets/img/oranges-green-red-apples.jpg",
+            image: "/assets/img/oranges-green-red-apples.jpg",
             name: "Kit de frutas y vegetales",
             description: "Manzanas, Fresas, Peras, Cebollas, Chiles, Tomates",
             price: 7.99,
@@ -20,7 +20,7 @@ function CartShop() {
         },
         {
             id: 2,
-            image: "assets/img/fresh-packaged-pork-meat-isolated-white-background.jpg",
+            image: "/assets/img/fresh-packaged-pork-meat-isolated-white-background.jpg",
             name: "Kit de carnes",
             description: "Carne de res, Cerdo, Pollo, Chorizos, Salchichas",
             price: 25.0,

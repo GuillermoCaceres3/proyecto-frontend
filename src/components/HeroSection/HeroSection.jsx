@@ -7,12 +7,12 @@ const HeroSection = () => (
   <div className="hero-section">
     <img
       className="hero-image d-block d-md-none"
-      src="src/assets/img/top-view-table-full-delicious-food-assortment.jpg"
+      src="/assets/img/top-view-table-full-delicious-food-assortment.jpg"
       alt="Italian Food Mobile"
     />
     <img
       className="hero-image d-none d-md-block"
-      src="src/assets/img/top-view-table-full-delicious-food-assortment.jpg"
+      src="/assets/img/top-view-table-full-delicious-food-assortment.jpg"
       alt="Italian Food Desktop"
     />
     <div className="hero-content d-flex flex-column align-items-start p-4 card-content-half p-xl-5">
